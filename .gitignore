@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.impeccable/
+.DS_Store
+# 原始下載內容不進版控：徵才文案的著作權屬於刊登者
+data/raw/

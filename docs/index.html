@@ -1,0 +1,2135 @@
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="86 個公開資料職缺的起薪、技能與門檻，並重新檢驗 2022 年版的結論。">
+<title>台灣資料職缺分析 2026-12-25</title>
+<style>
+/* 色彩依用途命名。藍色只代表資料，灰色代表「未滿 4 萬」或「未註明」。 */
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --band: #f3f5f8;
+  --field: #ffffff;
+  --ink: #191919;
+  --soft: #5a5e66;
+  --line: #e2e5ea;
+  --axis: #b4b8c0;
+  --control: #82878f;
+  --bar: #257de0;
+  --whisker: #191919;
+  --hidden-pay: #84b9f3;
+  --on-hidden-pay: #191919;
+  --above: #1757ac;
+  --on-above: #ffffff;
+  --below: #ababab;
+  --on-below: #191919;
+  --link: #1757ac;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191919;
+    --band: #222326;
+    --field: #191919;
+    --ink: #efefef;
+    --soft: #a9adb4;
+    --line: #34363a;
+    --axis: #5a5d63;
+    --control: #7a7d84;
+    --bar: #338ced;
+    --whisker: #ffffff;
+    --hidden-pay: #2370cd;
+    --on-hidden-pay: #ffffff;
+    --above: #84b9f3;
+    --on-above: #191919;
+    --below: #6e7178;
+    --on-below: #ffffff;
+    --link: #84b9f3;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  text-size-adjust: 100%;
+  accent-color: var(--bar);
+  scrollbar-color: var(--axis) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.75 system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC",
+    "Microsoft JhengHei", sans-serif;
+  text-autospace: normal;
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--above);
+  color: var(--on-above);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bar);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* 標題只在 <wbr> 標出的詞句之間換行 */
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 650;
+}
+
+p {
+  margin: 0;
+  max-width: 42em;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+figure {
+  margin: 0;
+}
+
+/* ---------- 版面 ---------- */
+
+.wrap {
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.masthead {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem;
+}
+
+.masthead p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: var(--soft);
+}
+
+#answers ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+#answers li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  column-gap: 3rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+
+#answers a {
+  justify-self: start;
+  font-weight: 650;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  column-gap: 3rem;
+  padding-block: 5rem;
+}
+
+.part + .part {
+  padding-top: 1rem;
+}
+
+.side {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+
+.side p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.body > * + * {
+  margin-top: 1.75rem;
+}
+
+.body > p + figure,
+.body > figure + figure {
+  margin-top: 2.5rem;
+}
+
+.note,
+figcaption p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+.prose > h3 {
+  margin-top: 2.5rem;
+}
+
+.prose > h3:first-child {
+  margin-top: 0;
+}
+
+.prose > h3 + * {
+  margin-top: 0.5rem;
+}
+
+.prose ul {
+  margin-bottom: 0;
+  padding-left: 1.25em;
+  max-width: 42em;
+}
+
+/* ---------- 表格與長條 ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.25rem 1rem 0.25rem 0;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+thead th {
+  padding-block: 0.375rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+tbody tr:first-child > * {
+  padding-top: 0.625rem;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+figcaption {
+  margin-bottom: 0.625rem;
+}
+
+.chart {
+  font-size: 0.9375rem;
+}
+
+.chart th:first-child {
+  width: 7rem;
+}
+
+.chart.wide-label th:first-child {
+  width: 11.5rem;
+}
+
+.chart .num {
+  width: 4.75rem;
+}
+
+.track {
+  position: relative;
+  height: 1.5rem;
+  margin-right: 2.75rem;
+  border-left: 1px solid var(--axis);
+}
+
+.wide-label .track {
+  margin-right: 3.75rem;
+}
+
+.bar {
+  position: absolute;
+  inset: 0.1875rem auto 0.1875rem 0;
+  width: calc(var(--v) * 100%);
+  border-radius: 0 4px 4px 0;
+  background: var(--bar);
+}
+
+.quiet .bar {
+  background: var(--below);
+}
+
+.ci {
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: calc(var(--l) * 100%);
+  width: calc((var(--h) - var(--l)) * 100%);
+  height: 1px;
+  background: var(--whisker);
+}
+
+.track .value {
+  position: absolute;
+  left: calc(var(--h) * 100% + 0.5rem);
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+
+.track:hover .bar,
+.track:focus-visible .bar {
+  filter: brightness(1.12);
+}
+
+.stack-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stack-row .value {
+  min-width: 2.75rem;
+  font-weight: 650;
+}
+
+.stack {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  height: 1.75rem;
+}
+
+.level {
+  flex: var(--v) 1 0;
+  min-width: 0;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+}
+
+.level[hidden] {
+  display: none;
+}
+
+.level:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.level:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.level:hover,
+.level:focus-visible {
+  filter: brightness(1.08);
+}
+
+/* 太窄放不下數字就不印，提示框和下方文字仍讀得到 */
+@container (max-width: 1.7rem) {
+  .level > span {
+    display: none;
+  }
+}
+
+.hidden-pay {
+  background: var(--hidden-pay);
+  color: var(--on-hidden-pay);
+}
+
+.above {
+  background: var(--above);
+  color: var(--on-above);
+}
+
+.below {
+  background: var(--below);
+  color: var(--on-below);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.tip {
+  position: fixed;
+  z-index: 10;
+  max-width: 17rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  background: var(--page);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.16);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.tip strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* ---------- 可篩選的資料職缺 ---------- */
+
+.explore {
+  padding-block: 4rem 5rem;
+  background: var(--band);
+}
+
+.explore .wrap > p,
+.explore noscript p {
+  margin-top: 0.75rem;
+}
+
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--band);
+}
+
+.filters label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.filters .grow {
+  flex: 1 1 12rem;
+}
+
+.filters select,
+.filters input,
+.filters button {
+  height: 2.5rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.filters input {
+  width: 100%;
+  caret-color: var(--bar);
+}
+
+.filters ::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+button {
+  cursor: pointer;
+}
+
+.filters button:hover,
+.filters select:hover,
+.filters input:hover {
+  border-color: var(--ink);
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: none;
+  min-height: 2rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--above);
+  color: var(--on-above);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.chip::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  background: linear-gradient(45deg, #0000 45%, currentColor 45% 55%, #0000 55%),
+    linear-gradient(-45deg, #0000 45%, currentColor 45% 55%, #0000 55%);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 3rem 3.5rem;
+  margin-top: 2rem;
+}
+
+.results[hidden] {
+  display: none;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.stacked {
+  display: grid;
+  align-content: start;
+  gap: 2.25rem;
+}
+
+[data-skill] {
+  text-align: left;
+}
+
+#skills th:first-child {
+  width: 10rem;
+}
+
+#skills th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+#skills th button:hover {
+  text-decoration-thickness: 2px;
+}
+
+#skills th button[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.more {
+  margin-top: 0.75rem;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.more:hover {
+  border-color: var(--ink);
+}
+
+.empty {
+  color: var(--soft);
+}
+
+.ranges th[scope="row"],
+.list th[scope="row"] {
+  line-height: 1.5;
+}
+
+.company {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+.ranges tbody > tr > * {
+  padding-block: 0;
+}
+
+.ranges th[scope="row"] {
+  padding-block: 0.375rem;
+}
+
+.ranges .num {
+  width: 7.5rem;
+}
+
+.ranges td:nth-child(2) {
+  height: 1px;
+}
+
+.scale {
+  position: relative;
+}
+
+.scale span {
+  position: absolute;
+  bottom: 0.375rem;
+  left: calc(var(--x) * (100% - 1rem));
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.scale .limit {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.range {
+  position: relative;
+  height: 100%;
+  min-height: 2.75rem;
+  background: linear-gradient(to right, var(--line) 1px, #0000 1px) 0 0 / calc(var(--step) * 100%)
+    100%;
+}
+
+.range::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--limit) * 100%);
+  width: 1px;
+  background: var(--soft);
+}
+
+.span {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(var(--from) * 100%);
+  width: calc((var(--to) - var(--from)) * 100%);
+  height: 10px;
+  border-radius: 4px;
+  background: var(--bar);
+}
+
+/* 沒寫上限：往右淡出的箭頭，不暗示任何數字 */
+.span.open {
+  width: 2.5rem;
+  border-radius: 4px 0 0 4px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+
+.range:hover .span,
+.range:focus-visible .span {
+  filter: brightness(1.12);
+}
+
+.list {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.list tbody > tr > * {
+  padding-block: 0.625rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.list td:last-child {
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+/* 地點可能有好幾個縣市，可以換行；其他欄位和單一技能不拆開 */
+.list td:not(:nth-child(2), :last-child),
+.list td:last-child span {
+  white-space: nowrap;
+}
+
+.narrow-only {
+  display: none;
+}
+
+/* ---------- 2022 年的結論 ---------- */
+
+.verdicts > * > tr > * {
+  padding-block: 0.875rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.verdicts thead th {
+  padding-block: 0.375rem;
+}
+
+.verdicts tbody th {
+  font-weight: 650;
+}
+
+.verdict {
+  white-space: nowrap;
+}
+
+.verdict svg {
+  margin-right: 0.375rem;
+  padding: 2px;
+  border-radius: 50%;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.holds svg {
+  background: var(--good);
+}
+
+.partly svg {
+  background: var(--warning);
+  stroke: #0b0b0b;
+}
+
+.fails svg {
+  background: var(--critical);
+}
+
+.sources > * > tr > * {
+  padding-block: 0.625rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- 寬螢幕的欄寬 ---------- */
+
+@media (min-width: 62.001rem) {
+  /* 讓出固定篩選列的高度，捲到這些地方時才不會被它蓋住 */
+  #count,
+  .results :is(h3, a, button, [data-value]) {
+    scroll-margin-top: 4.75rem;
+  }
+}
+
+@media (min-width: 44.001rem) {
+  .ranges th[scope="row"],
+  .list th[scope="row"] {
+    width: 34%;
+  }
+
+  .list td:nth-child(2) {
+    min-width: 4.5rem;
+  }
+
+  .list td:last-child {
+    width: 30%;
+  }
+
+  .verdicts th:first-child {
+    width: 36%;
+  }
+
+  .verdict {
+    width: 7.5rem;
+  }
+
+  .sources th:first-child {
+    width: 11rem;
+  }
+}
+
+/* ---------- 窄螢幕 ---------- */
+
+@media (max-width: 62rem) {
+  .part,
+  #answers li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  #answers li {
+    row-gap: 0.125rem;
+  }
+
+  .part {
+    padding-block: 3.5rem;
+  }
+
+  .side {
+    position: static;
+  }
+
+  .results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filters select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 44rem) {
+  .extra {
+    display: none;
+  }
+
+  .narrow-only {
+    display: inline;
+  }
+
+  .chart th:first-child {
+    width: 5.625rem;
+  }
+
+  .chart .num {
+    width: 3.75rem;
+  }
+
+  #skills th:first-child {
+    width: 8.5rem;
+  }
+
+  th,
+  td {
+    padding-right: 0.625rem;
+  }
+
+  /* 最後一欄藏起來時，前一欄就是最右邊 */
+  :is(th, td):has(+ .extra:last-child) {
+    padding-right: 0;
+  }
+
+  .track {
+    margin-right: 2.5rem;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters .grow,
+  .filters button {
+    grid-column: 1 / -1;
+  }
+
+  /* 標籤太長的圖和清單改成上下排列；長條的欄位標題仍要看得到 */
+  .list thead,
+  .verdicts thead,
+  .sources thead {
+    display: none;
+  }
+
+  .wide-label tr,
+  .ranges tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .wide-label tbody tr,
+  .ranges tbody tr {
+    padding-block: 0.375rem;
+  }
+
+  .wide-label thead th:first-child,
+  .ranges thead th:first-child {
+    display: none;
+  }
+
+  .chart.wide-label tbody th,
+  .ranges th[scope="row"] {
+    grid-column: 1 / -1;
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  .wide-label .num {
+    width: 4.75rem;
+  }
+
+  .ranges .num {
+    width: 6.5rem;
+    align-self: center;
+  }
+
+  .range {
+    min-height: 1.75rem;
+  }
+
+  .list tbody tr,
+  .verdicts tbody tr,
+  .sources tbody tr {
+    display: block;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .list tbody tr > *,
+  .verdicts tbody tr > *,
+  .sources tbody tr > * {
+    display: block;
+    width: auto;
+    padding: 0.125rem 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  /* 地點、年資、學歷、起薪、日期排成一行，放不下就整項移到下一行 */
+  .list tbody td:not(:last-child) {
+    display: inline-block;
+  }
+
+  .list tbody td:not(:last-child, :nth-last-child(2))::after {
+    content: "・";
+    color: var(--soft);
+  }
+}
+
+@media print {
+  .filters,
+  .more,
+  .tip {
+    display: none;
+  }
+
+  * {
+    print-color-adjust: exact;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="wrap masthead">
+  <h1>台灣資料職缺分析</h1>
+  <p>資料分析、資料工程、資料科學的工作，現在開多少薪水、要會什麼、門檻多高？這裡整理 2026 年 12 月 25 日的 86 個公開職缺，並重新檢驗 2022 年版的結論。</p>
+</header>
+
+<main>
+<nav id="answers" class="wrap" aria-label="重點與目錄">
+  <ul>
+    <li>
+      <a href="#pay">起薪</a>
+      <p>資料職缺有 <strong>95%</strong> 起薪至少 4 萬元。同一個求職平台的全部職缺是 73%，台灣就業通的全部職缺是 22%。</p>
+    </li>
+    <li>
+      <a href="#jobs">技能</a>
+      <p>最常被要求的是<strong>Python</strong>（78% 的職缺）、<strong>SQL</strong>（67%）、<strong>機器學習</strong>（41%）。</p>
+    </li>
+    <li>
+      <a href="#jobs">門檻</a>
+      <p>有寫年資的職缺裡，<strong>63%</strong> 只要求 2 年以下經驗；有寫學歷的職缺裡，22% 要求碩士。</p>
+    </li>
+    <li>
+      <a href="#market">差距</a>
+      <p>放大到所有職業，要求 5 年以上經驗的職缺有 <strong>82%</strong> 起薪至少 4 萬，不拘經驗的只有 15%。縣市之間也有差距：新竹市 43%，澎湖縣 11%。</p>
+    </li>
+    <li>
+      <a href="#recheck">2022 年</a>
+      <p>當年說「大學與碩士薪資無顯著差異」「過半數落在 33k~47k」，重算後<strong>都不成立</strong>。其他結論成立或部分成立。</p>
+    </li>
+    <li>
+      <a href="#method">資料</a>
+      <p>來自 Yourator 與勞動部開放資料。104 不允許自動化程式讀取，所以沒有 104 的新資料。</p>
+    </li>
+  </ul>
+</nav>
+
+<section id="pay" class="wrap part">
+  <div class="side">
+    <h2>起薪有沒有<wbr> 4 萬？</h2>
+    <p>Yourator 與台灣就業通，2026-12-25</p>
+  </div>
+  <div class="body">
+    <p>為什麼看 4 萬，而不是平均薪資？因為資料職缺有 81% 寫「面議」。依<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0090001&amp;flno=5">《就業服務法》第&nbsp;5 條</a>，經常性薪資未達 4 萬元的職缺必須公開薪資範圍，所以寫「面議」等於雇主表示至少有 4 萬。只拿有寫薪水的職缺算平均，會漏掉這一大塊。</p>
+    <figure data-figure="reach">
+      <figcaption>
+        <h3>起薪至少 4 萬元的職缺比例</h3>
+        <p>以每個職缺的起薪下限分類。</p>
+        <ul class="legend">
+  <li><span class="key hidden-pay"></span>面議（依法至少 4 萬）</li>
+  <li><span class="key above"></span>寫明，4 萬以上</li>
+  <li><span class="key below"></span>寫明，未滿 4 萬</li>
+</ul>
+
+      </figcaption>
+      <table class="chart wide-label">
+        <thead><tr><th scope="col">職缺</th><th scope="col">粗體數字是兩塊藍色的合計</th><th scope="col" class="num">職缺數</th></tr></thead>
+        <tbody data-marks>
+          <tr><th scope="row">資料職缺</th><td class="plot">
+  <div class="stack-row">
+    <div class="stack">
+      <span class="level hidden-pay" style="--v: 0.8140" data-value="81%" data-note="面議（依法至少 4 萬）：70 個職缺"><span>81%</span></span>
+      <span class="level above" style="--v: 0.1395" data-value="14%" data-note="寫明，4 萬以上：12 個職缺"><span>14%</span></span>
+      <span class="level below" style="--v: 0.0465" data-value="5%" data-note="寫明，未滿 4 萬：4 個職缺"><span>5%</span></span>
+    </div>
+    <span class="value">95%</span>
+  </div>
+</td>
+<td class="num">86</td></tr>
+          <tr><th scope="row">Yourator 全部職缺</th><td class="plot">
+  <div class="stack-row">
+    <div class="stack">
+      <span class="level hidden-pay" style="--v: 0.5531" data-value="55%" data-note="面議（依法至少 4 萬）：1,870 個職缺"><span>55%</span></span>
+      <span class="level above" style="--v: 0.1798" data-value="18%" data-note="寫明，4 萬以上：608 個職缺"><span>18%</span></span>
+      <span class="level below" style="--v: 0.2671" data-value="27%" data-note="寫明，未滿 4 萬：903 個職缺"><span>27%</span></span>
+    </div>
+    <span class="value">73%</span>
+  </div>
+</td>
+<td class="num">3,381</td></tr>
+          <tr><th scope="row">台灣就業通 全部職缺</th><td class="plot">
+  <div class="stack-row">
+    <div class="stack">
+      <span class="level hidden-pay" style="--v: 0.1029" data-value="10%" data-note="面議（依法至少 4 萬）：2,897 個職缺"><span>10%</span></span>
+      <span class="level above" style="--v: 0.1183" data-value="12%" data-note="寫明，4 萬以上：3,331 個職缺"><span>12%</span></span>
+      <span class="level below" style="--v: 0.7789" data-value="78%" data-note="寫明，未滿 4 萬：21,934 個職缺"><span>78%</span></span>
+    </div>
+    <span class="value">22%</span>
+  </div>
+</td>
+<td class="num">28,162</td></tr>
+        </tbody>
+      </table>
+    </figure>
+    <p class="note">時薪、日薪、部分工時和海外職缺無法換算成同一種月薪，不列入比較。Yourator 以新創和科技公司為主，台灣就業通以製造、維修、餐飲這類職缺居多，所以差距有一部分來自平台，不全是職業造成的。資料職缺只有 86 個，95% 這個比例的信賴區間是 89%–98%。</p>
+  </div>
+</section>
+
+<section id="jobs" class="explore">
+  <div class="wrap">
+    <h2>要會什麼、<wbr>門檻多高？</h2>
+    <p>這一區的圖表和清單都跟著篩選條件變，條件也會寫進網址，方便分享。86 個職缺來自 36 家公司，其中國泰金控 Cathay Financial Holdings就有 19 個；看「公司數」比較能分辨一項技能是業界普遍要求，還是少數雇主的習慣。</p>
+    <noscript><p>這一區需要 JavaScript 才能顯示。</p></noscript>
+
+    <form id="filters" class="filters" autocomplete="off">
+      <label>職類
+        <select name="family"><option value="">全部職類</option><option>資料分析／BI</option><option>資料工程</option><option>資料科學／ML</option><option>資料管理／產品</option></select>
+      </label>
+      <label>地點
+        <select name="city"><option value="">全部縣市</option></select>
+      </label>
+      <label>我的年資
+        <select name="years"><option value="">不限</option><option value="0">沒有經驗</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="5">5 年</option></select>
+      </label>
+      <label>我的學歷
+        <select name="education"><option value="">不限</option><option>高中職以下</option><option>專科</option><option>大學</option><option>碩士</option></select>
+      </label>
+      <label class="grow">職稱或公司
+        <input type="search" name="q" placeholder="例如：分析師、國泰">
+      </label>
+      <button type="reset">清除篩選</button>
+    </form>
+    <p id="count" class="count" role="status"></p>
+
+    <div id="results" class="results">
+      <figure id="skills" data-figure="skills">
+        <figcaption><h3>職缺內文提到的技能</h3><p>點技能可以只看提到它的職缺，再點一次取消。可以複選。</p></figcaption>
+        <table class="chart"><thead><tr><th scope="col">技能</th><th scope="col">提到的職缺比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">公司數</th></tr></thead><tbody></tbody></table>
+        <button type="button" class="more" data-more="skills"></button>
+      </figure>
+      <div class="stacked">
+        <figure data-figure="job-years">
+          <figcaption><h3>最低年資要求</h3></figcaption>
+          <table class="chart"><thead><tr><th scope="col">年資</th><th scope="col">職缺比例</th><th scope="col" class="num">職缺數</th></tr></thead><tbody data-marks></tbody></table>
+        </figure>
+        <figure data-figure="job-education">
+          <figcaption><h3>最低學歷要求</h3></figcaption>
+          <table class="chart"><thead><tr><th scope="col">學歷</th><th scope="col">職缺比例</th><th scope="col" class="num">職缺數</th></tr></thead><tbody data-marks></tbody></table>
+        </figure>
+        <figure data-figure="job-cities">
+          <figcaption><h3>工作地點</h3></figcaption>
+          <table class="chart"><thead><tr><th scope="col">縣市</th><th scope="col">職缺比例</th><th scope="col" class="num">職缺數</th></tr></thead><tbody data-marks></tbody></table>
+        </figure>
+      </div>
+      <figure class="full" data-figure="ranges">
+        <figcaption><h3>有寫薪水的職缺開多少</h3><p>每月起薪範圍，年薪除以 12。箭頭代表沒有寫上限。</p></figcaption>
+        <table class="ranges"><thead><tr><th scope="col">職缺</th><th scope="col" class="scale"></th><th scope="col" class="num">每月</th></tr></thead><tbody data-marks></tbody></table>
+        <p class="empty" hidden>這些職缺都寫面議，沒有薪資範圍可以畫。</p>
+      </figure>
+      <section class="full" data-figure="list" aria-labelledby="list-title">
+        <h3 id="list-title">職缺清單</h3>
+        <p class="note">寫「面議」的職缺，依法起薪至少 4 萬。點職稱會開啟原本的徵才頁。</p>
+        <table class="list"><thead><tr><th scope="col">職缺</th><th scope="col">地點</th><th scope="col">年資</th><th scope="col">學歷</th><th scope="col">起薪</th><th scope="col">刊登</th><th scope="col">技能</th></tr></thead><tbody></tbody></table>
+        <button type="button" class="more" data-more="list"></button>
+      </section>
+    </div>
+    <p id="nothing" class="empty" hidden>沒有符合的職缺。試著放寬年資或學歷，或清除篩選。</p>
+  </div>
+</section>
+
+<section id="market" class="wrap part">
+  <div class="side">
+    <h2>年資、學歷、<wbr>縣市差多少？</h2>
+    <p>台灣就業通，2026-12-25，所有職業</p>
+  </div>
+  <div class="body">
+    <p>資料職缺只有 16 個寫了薪水，不夠拿來比較年資或學歷。這裡改看台灣就業通裡 28,162 個可以比較的職缺。它涵蓋所有職業，看到的是整體就業市場的趨勢，不是資料職的行情。</p>
+    <figure data-figure="years">
+  <figcaption><h3>依要求的最低年資</h3></figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">最低年資</th><th scope="col">起薪至少 4 萬的比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">起薪中位數</th></tr></thead>
+    <tbody data-marks>
+      <tr><th scope="row">不拘</th><td class="plot share">
+  <div class="track" style="--v: 0.1530; --l: 0.1482; --h: 0.1579" data-value="15%" data-note="3,206／20,958 個職缺，95% 信賴區間 15%–16%">
+    <span class="bar"></span><span class="ci"></span><span class="value">15%</span>
+  </div>
+</td>
+<td class="num extra">20,958</td><td class="num"><div data-value="32,000 元" data-note="19,711 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">1 年</th><td class="plot share">
+  <div class="track" style="--v: 0.2727; --l: 0.2579; --h: 0.2880" data-value="27%" data-note="917／3,363 個職缺，95% 信賴區間 26%–29%">
+    <span class="bar"></span><span class="ci"></span><span class="value">27%</span>
+  </div>
+</td>
+<td class="num extra">3,363</td><td class="num"><div data-value="33,000 元" data-note="2,899 個有寫薪水的職缺，95% 信賴區間 33,000–34,000 元">33,000</div></td>
+</tr>
+      <tr><th scope="row">2 年</th><td class="plot share">
+  <div class="track" style="--v: 0.3728; --l: 0.3506; --h: 0.3956" data-value="37%" data-note="661／1,773 個職缺，95% 信賴區間 35%–40%">
+    <span class="bar"></span><span class="ci"></span><span class="value">37%</span>
+  </div>
+</td>
+<td class="num extra">1,773</td><td class="num"><div data-value="34,000 元" data-note="1,403 個有寫薪水的職缺，95% 信賴區間 33,000–35,000 元">34,000</div></td>
+</tr>
+      <tr><th scope="row">3–4 年</th><td class="plot share">
+  <div class="track" style="--v: 0.6252; --l: 0.5986; --h: 0.6511" data-value="63%" data-note="814／1,302 個職缺，95% 信賴區間 60%–65%">
+    <span class="bar"></span><span class="ci"></span><span class="value">63%</span>
+  </div>
+</td>
+<td class="num extra">1,302</td><td class="num"><div data-value="36,500 元" data-note="806 個有寫薪水的職缺，95% 信賴區間 36,000–38,000 元">36,500</div></td>
+</tr>
+      <tr><th scope="row">5 年以上</th><td class="plot share">
+  <div class="track" style="--v: 0.8225; --l: 0.7938; --h: 0.8479" data-value="82%" data-note="630／766 個職缺，95% 信賴區間 79%–85%">
+    <span class="bar"></span><span class="ci"></span><span class="value">82%</span>
+  </div>
+</td>
+<td class="num extra">766</td><td class="num"><div data-value="42,000 元" data-note="446 個有寫薪水的職缺，95% 信賴區間 42,000–42,000 元">42,000</div></td>
+</tr>
+    </tbody>
+  </table>
+</figure>
+
+    <figure data-figure="education">
+  <figcaption><h3>依要求的最低學歷</h3></figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">最低學歷</th><th scope="col">起薪至少 4 萬的比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">起薪中位數</th></tr></thead>
+    <tbody data-marks>
+      <tr><th scope="row">不拘</th><td class="plot share">
+  <div class="track" style="--v: 0.1331; --l: 0.1268; --h: 0.1398" data-value="13%" data-note="1,389／10,433 個職缺，95% 信賴區間 13%–14%">
+    <span class="bar"></span><span class="ci"></span><span class="value">13%</span>
+  </div>
+</td>
+<td class="num extra">10,433</td><td class="num"><div data-value="32,000 元" data-note="10,119 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">高中職以下</th><td class="plot share">
+  <div class="track" style="--v: 0.1639; --l: 0.1566; --h: 0.1716" data-value="16%" data-note="1,532／9,345 個職缺，95% 信賴區間 16%–17%">
+    <span class="bar"></span><span class="ci"></span><span class="value">16%</span>
+  </div>
+</td>
+<td class="num extra">9,345</td><td class="num"><div data-value="32,000 元" data-note="8,807 個有寫薪水的職缺，95% 信賴區間 32,000–32,500 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">專科</th><td class="plot share">
+  <div class="track" style="--v: 0.3395; --l: 0.3262; --h: 0.3532" data-value="34%" data-note="1,603／4,721 個職缺，95% 信賴區間 33%–35%">
+    <span class="bar"></span><span class="ci"></span><span class="value">34%</span>
+  </div>
+</td>
+<td class="num extra">4,721</td><td class="num"><div data-value="35,000 元" data-note="3,804 個有寫薪水的職缺，95% 信賴區間 35,000–35,000 元">35,000</div></td>
+</tr>
+      <tr><th scope="row">大學</th><td class="plot share">
+  <div class="track" style="--v: 0.4405; --l: 0.4241; --h: 0.4571" data-value="44%" data-note="1,526／3,464 個職缺，95% 信賴區間 42%–46%">
+    <span class="bar"></span><span class="ci"></span><span class="value">44%</span>
+  </div>
+</td>
+<td class="num extra">3,464</td><td class="num"><div data-value="35,000 元" data-note="2,460 個有寫薪水的職缺，95% 信賴區間 35,000–35,000 元">35,000</div></td>
+</tr>
+      <tr><th scope="row">碩士</th><td class="plot share">
+  <div class="track" style="--v: 0.8693; --l: 0.8067; --h: 0.9138" data-value="87%" data-note="133／153 個職缺，95% 信賴區間 81%–91%">
+    <span class="bar"></span><span class="ci"></span><span class="value">87%</span>
+  </div>
+</td>
+<td class="num extra">153</td><td class="num"><div data-value="44,000 元" data-note="65 個有寫薪水的職缺，95% 信賴區間 40,000–47,624 元">44,000</div></td>
+</tr>
+      <tr><th scope="row">博士</th><td class="plot share">
+  <div class="track" style="--v: 0.9783; --l: 0.8866; --h: 0.9962" data-value="98%" data-note="45／46 個職缺，95% 信賴區間 89%–100%">
+    <span class="bar"></span><span class="ci"></span><span class="value">98%</span>
+  </div>
+</td>
+<td class="num extra">46</td><td class="num"><div data-value="65,000 元" data-note="10 個有寫薪水的職缺，95% 信賴區間 50,000–83,720 元">65,000</div></td>
+</tr>
+    </tbody>
+  </table>
+</figure>
+
+    <figure data-figure="cities">
+  <figcaption><h3>依工作地點</h3></figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">縣市</th><th scope="col">起薪至少 4 萬的比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">起薪中位數</th></tr></thead>
+    <tbody data-marks>
+      <tr><th scope="row">新竹市</th><td class="plot share">
+  <div class="track" style="--v: 0.4291; --l: 0.4042; --h: 0.4545" data-value="43%" data-note="636／1,482 個職缺，95% 信賴區間 40%–45%">
+    <span class="bar"></span><span class="ci"></span><span class="value">43%</span>
+  </div>
+</td>
+<td class="num extra">1,482</td><td class="num"><div data-value="35,000 元" data-note="1,054 個有寫薪水的職缺，95% 信賴區間 34,500–35,000 元">35,000</div></td>
+</tr>
+      <tr><th scope="row">新竹縣</th><td class="plot share">
+  <div class="track" style="--v: 0.3502; --l: 0.3265; --h: 0.3747" data-value="35%" data-note="526／1,502 個職缺，95% 信賴區間 33%–37%">
+    <span class="bar"></span><span class="ci"></span><span class="value">35%</span>
+  </div>
+</td>
+<td class="num extra">1,502</td><td class="num"><div data-value="34,500 元" data-note="1,213 個有寫薪水的職缺，95% 信賴區間 34,000–35,000 元">34,500</div></td>
+</tr>
+      <tr><th scope="row">苗栗縣</th><td class="plot share">
+  <div class="track" style="--v: 0.3169; --l: 0.2914; --h: 0.3436" data-value="32%" data-note="386／1,218 個職缺，95% 信賴區間 29%–34%">
+    <span class="bar"></span><span class="ci"></span><span class="value">32%</span>
+  </div>
+</td>
+<td class="num extra">1,218</td><td class="num"><div data-value="34,000 元" data-note="1,063 個有寫薪水的職缺，95% 信賴區間 34,000–34,500 元">34,000</div></td>
+</tr>
+      <tr><th scope="row">基隆市</th><td class="plot share">
+  <div class="track" style="--v: 0.2808; --l: 0.2324; --h: 0.3350" data-value="28%" data-note="82／292 個職缺，95% 信賴區間 23%–33%">
+    <span class="bar"></span><span class="ci"></span><span class="value">28%</span>
+  </div>
+</td>
+<td class="num extra">292</td><td class="num"><div data-value="33,000 元" data-note="258 個有寫薪水的職缺，95% 信賴區間 32,000–34,000 元">33,000</div></td>
+</tr>
+      <tr><th scope="row">台北市</th><td class="plot share">
+  <div class="track" style="--v: 0.2620; --l: 0.2423; --h: 0.2827" data-value="26%" data-note="476／1,817 個職缺，95% 信賴區間 24%–28%">
+    <span class="bar"></span><span class="ci"></span><span class="value">26%</span>
+  </div>
+</td>
+<td class="num extra">1,817</td><td class="num"><div data-value="34,000 元" data-note="1,585 個有寫薪水的職缺，95% 信賴區間 33,000–34,019 元">34,000</div></td>
+</tr>
+      <tr><th scope="row">桃園市</th><td class="plot share">
+  <div class="track" style="--v: 0.2406; --l: 0.2275; --h: 0.2542" data-value="24%" data-note="946／3,932 個職缺，95% 信賴區間 23%–25%">
+    <span class="bar"></span><span class="ci"></span><span class="value">24%</span>
+  </div>
+</td>
+<td class="num extra">3,932</td><td class="num"><div data-value="33,000 元" data-note="3,517 個有寫薪水的職缺，95% 信賴區間 33,000–33,000 元">33,000</div></td>
+</tr>
+      <tr><th scope="row">新北市</th><td class="plot share">
+  <div class="track" style="--v: 0.2135; --l: 0.1979; --h: 0.2300" data-value="21%" data-note="535／2,506 個職缺，95% 信賴區間 20%–23%">
+    <span class="bar"></span><span class="ci"></span><span class="value">21%</span>
+  </div>
+</td>
+<td class="num extra">2,506</td><td class="num"><div data-value="33,000 元" data-note="2,289 個有寫薪水的職缺，95% 信賴區間 32,000–33,000 元">33,000</div></td>
+</tr>
+      <tr><th scope="row">台中市</th><td class="plot share">
+  <div class="track" style="--v: 0.1941; --l: 0.1791; --h: 0.2100" data-value="19%" data-note="487／2,509 個職缺，95% 信賴區間 18%–21%">
+    <span class="bar"></span><span class="ci"></span><span class="value">19%</span>
+  </div>
+</td>
+<td class="num extra">2,509</td><td class="num"><div data-value="32,000 元" data-note="2,280 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">嘉義縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1938; --l: 0.1702; --h: 0.2199" data-value="19%" data-note="188／970 個職缺，95% 信賴區間 17%–22%">
+    <span class="bar"></span><span class="ci"></span><span class="value">19%</span>
+  </div>
+</td>
+<td class="num extra">970</td><td class="num"><div data-value="32,000 元" data-note="862 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">台南市</th><td class="plot share">
+  <div class="track" style="--v: 0.1923; --l: 0.1753; --h: 0.2106" data-value="19%" data-note="367／1,908 個職缺，95% 信賴區間 18%–21%">
+    <span class="bar"></span><span class="ci"></span><span class="value">19%</span>
+  </div>
+</td>
+<td class="num extra">1,908</td><td class="num"><div data-value="32,000 元" data-note="1,738 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">雲林縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1804; --l: 0.1572; --h: 0.2061" data-value="18%" data-note="171／948 個職缺，95% 信賴區間 16%–21%">
+    <span class="bar"></span><span class="ci"></span><span class="value">18%</span>
+  </div>
+</td>
+<td class="num extra">948</td><td class="num"><div data-value="32,000 元" data-note="873 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">彰化縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1731; --l: 0.1575; --h: 0.1899" data-value="17%" data-note="362／2,091 個職缺，95% 信賴區間 16%–19%">
+    <span class="bar"></span><span class="ci"></span><span class="value">17%</span>
+  </div>
+</td>
+<td class="num extra">2,091</td><td class="num"><div data-value="32,000 元" data-note="1,965 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">嘉義市</th><td class="plot share">
+  <div class="track" style="--v: 0.1730; --l: 0.1416; --h: 0.2096" data-value="17%" data-note="82／474 個職缺，95% 信賴區間 14%–21%">
+    <span class="bar"></span><span class="ci"></span><span class="value">17%</span>
+  </div>
+</td>
+<td class="num extra">474</td><td class="num"><div data-value="32,000 元" data-note="427 個有寫薪水的職缺，95% 信賴區間 32,000–33,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">高雄市</th><td class="plot share">
+  <div class="track" style="--v: 0.1638; --l: 0.1507; --h: 0.1778" data-value="16%" data-note="469／2,863 個職缺，95% 信賴區間 15%–18%">
+    <span class="bar"></span><span class="ci"></span><span class="value">16%</span>
+  </div>
+</td>
+<td class="num extra">2,863</td><td class="num"><div data-value="32,000 元" data-note="2,701 個有寫薪水的職缺，95% 信賴區間 32,000–33,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">金門縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1625; --l: 0.1134; --h: 0.2275" data-value="16%" data-note="26／160 個職缺，95% 信賴區間 11%–23%">
+    <span class="bar"></span><span class="ci"></span><span class="value">16%</span>
+  </div>
+</td>
+<td class="num extra">160</td><td class="num"><div data-value="34,000 元" data-note="156 個有寫薪水的職缺，95% 信賴區間 32,000–35,000 元">34,000</div></td>
+</tr>
+      <tr><th scope="row">宜蘭縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1607; --l: 0.1318; --h: 0.1944" data-value="16%" data-note="85／529 個職缺，95% 信賴區間 13%–19%">
+    <span class="bar"></span><span class="ci"></span><span class="value">16%</span>
+  </div>
+</td>
+<td class="num extra">529</td><td class="num"><div data-value="32,000 元" data-note="505 個有寫薪水的職缺，95% 信賴區間 32,000–33,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">花蓮縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1497; --l: 0.1211; --h: 0.1836" data-value="15%" data-note="75／501 個職缺，95% 信賴區間 12%–18%">
+    <span class="bar"></span><span class="ci"></span><span class="value">15%</span>
+  </div>
+</td>
+<td class="num extra">501</td><td class="num"><div data-value="32,450 元" data-note="469 個有寫薪水的職缺，95% 信賴區間 32,000–33,000 元">32,450</div></td>
+</tr>
+      <tr><th scope="row">南投縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1425; --l: 0.1202; --h: 0.1682" data-value="14%" data-note="116／814 個職缺，95% 信賴區間 12%–17%">
+    <span class="bar"></span><span class="ci"></span><span class="value">14%</span>
+  </div>
+</td>
+<td class="num extra">814</td><td class="num"><div data-value="32,000 元" data-note="756 個有寫薪水的職缺，95% 信賴區間 32,000–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">屏東縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1332; --l: 0.1148; --h: 0.1539" data-value="13%" data-note="155／1,164 個職缺，95% 信賴區間 11%–15%">
+    <span class="bar"></span><span class="ci"></span><span class="value">13%</span>
+  </div>
+</td>
+<td class="num extra">1,164</td><td class="num"><div data-value="31,904 元" data-note="1,082 個有寫薪水的職缺，95% 信賴區間 31,500–32,000 元">31,904</div></td>
+</tr>
+      <tr><th scope="row">台東縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1254; --l: 0.0938; --h: 0.1657" data-value="13%" data-note="41／327 個職缺，95% 信賴區間 9%–17%">
+    <span class="bar"></span><span class="ci"></span><span class="value">13%</span>
+  </div>
+</td>
+<td class="num extra">327</td><td class="num"><div data-value="32,000 元" data-note="320 個有寫薪水的職缺，95% 信賴區間 31,400–32,000 元">32,000</div></td>
+</tr>
+      <tr><th scope="row">澎湖縣</th><td class="plot share">
+  <div class="track" style="--v: 0.1111; --l: 0.0705; --h: 0.1707" data-value="11%" data-note="17／153 個職缺，95% 信賴區間 7%–17%">
+    <span class="bar"></span><span class="ci"></span><span class="value">11%</span>
+  </div>
+</td>
+<td class="num extra">153</td><td class="num"><div data-value="31,400 元" data-note="150 個有寫薪水的職缺，95% 信賴區間 31,400–32,000 元">31,400</div></td>
+</tr>
+    </tbody>
+  </table>
+</figure>
+
+    <p class="note">比例把面議算成至少 4 萬；起薪中位數只計有寫薪水的職缺，單位是元。細線是 95% 信賴區間。職缺不到 30 個的縣市沒有列出。各縣市的產業和職務不同，這裡沒有排除這些差異。</p>
+  </div>
+</section>
+
+<section id="wages" class="wrap part">
+  <div class="side">
+    <h2>在職的人<wbr>領多少？</h2>
+    <p>勞動部職類別薪資調查，2025 年</p>
+  </div>
+  <div class="body">
+    <p>職缺寫的是雇主願意開的起薪，這份調查則是在職員工實際領到的平均。調查沒有「資料分析師」這個職業，最接近的是「資訊及通訊專業人員」，裡面也包含系統分析、程式設計、資料庫和網路專業人員。</p>
+    <figure data-figure="wages">
+      <figcaption>
+        <h3>資訊及通訊專業人員 2024 年平均年薪</h3>
+        <p>年薪含獎金，依扣繳憑單計算，對象是整年都在職的全時員工。經常性月薪是 2025 年 7 月的本薪，加上按月發的津貼和獎金。</p>
+      </figcaption>
+      <table class="chart wide-label">
+        <thead><tr><th scope="col">行業</th><th scope="col">平均年薪（萬元）</th><th scope="col" class="num">經常性月薪</th><th scope="col" class="num extra">7 月人數</th></tr></thead>
+        <tbody data-marks>
+          <tr>
+            <th scope="row">製造業</th>
+            <td class="plot"><div class="track" style="--v: 1.0000; --h: 1.0000" data-value="1,444,000 元" data-note="製造業，2024 年平均年薪"><span class="bar"></span><span class="value">144.4</span></div></td>
+            <td class="num">76,442</td>
+            <td class="num extra">32,407</td>
+          </tr>
+          <tr>
+            <th scope="row">金融及保險業</th>
+            <td class="plot"><div class="track" style="--v: 0.8788; --h: 0.8788" data-value="1,269,000 元" data-note="金融及保險業，2024 年平均年薪"><span class="bar"></span><span class="value">126.9</span></div></td>
+            <td class="num">70,458</td>
+            <td class="num extra">21,783</td>
+          </tr>
+          <tr>
+            <th scope="row">出版影音及資通訊業</th>
+            <td class="plot"><div class="track" style="--v: 0.8262; --h: 0.8262" data-value="1,193,000 元" data-note="出版影音及資通訊業，2024 年平均年薪"><span class="bar"></span><span class="value">119.3</span></div></td>
+            <td class="num">80,088</td>
+            <td class="num extra">71,293</td>
+          </tr>
+          <tr>
+            <th scope="row">批發及零售業</th>
+            <td class="plot"><div class="track" style="--v: 0.7396; --h: 0.7396" data-value="1,068,000 元" data-note="批發及零售業，2024 年平均年薪"><span class="bar"></span><span class="value">106.8</span></div></td>
+            <td class="num">71,105</td>
+            <td class="num extra">12,633</td>
+          </tr>
+          <tr>
+            <th scope="row">專業、科學及技術服務業</th>
+            <td class="plot"><div class="track" style="--v: 0.7389; --h: 0.7389" data-value="1,067,000 元" data-note="專業、科學及技術服務業，2024 年平均年薪"><span class="bar"></span><span class="value">106.7</span></div></td>
+            <td class="num">72,403</td>
+            <td class="num extra">8,680</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+
+<section id="recheck" class="wrap part">
+  <div class="side">
+    <h2>2022 年的結論<wbr>還成立嗎？</h2>
+    <p>104 人力銀行，2022 年 5 月與 6 月</p>
+  </div>
+  <div class="body">
+    <p>重算後發現兩個問題。第一，當年依職務類別搜尋，整理後的 632 筆裡只有 211 筆（33%）的職稱是資料工作，其餘是企劃、行銷、市調研究員、一般工程師等其他工作。第二，當年用的 6 月資料只收有寫薪水的職缺，等於先排除了大部分起薪 4 萬以上的工作；所以薪水的部分主要改用 5 月的資料重算，那一份連面議也有。</p>
+    <table class="verdicts" data-figure="verdicts">
+      <thead><tr><th scope="col">2022 年的結論</th><th scope="col">只看資料工作重算</th><th scope="col">判定</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">職缺集中在台北、新北、台中，職務需求的缺口主要以0~3年工作經驗為主</th>
+          <td>台北市 129 筆、台中市 27 筆、新北市 22 筆，仍是前三名。96% 的職缺只要求 3 年以下經驗。</td>
+          <td class="verdict holds">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M3 8.5l3.2 3.2L13 4.8" />
+  </svg>
+  成立
+</td>
+
+        </tr>
+        <tr>
+          <th scope="row">職務產業類別以電腦軟體服務業、網際網路相關業、工商顧問服務業居多</th>
+          <td>電腦軟體服務業（33 筆）和網際網路相關業（26 筆）最多，和當年說的一樣。工商顧問服務業從 68 筆剩 9 筆，因為其他多是研究員和訪問員；第三名換成電腦系統整合服務業（13 筆）。</td>
+          <td class="verdict partly">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M3 8h10" />
+  </svg>
+  部分成立
+</td>
+
+        </tr>
+        <tr>
+          <th scope="row">大學與碩士學歷在薪資上並無顯著差異</th>
+          <td>要求碩士的職缺有 93% 起薪至少 4 萬，要求大學的是 74%。只拿年資相近的職缺互相比較，如果學歷沒有影響，看到這麼大差距的機率不到千分之一。當年用的 6 月資料也是碩士較高（50% 對 35%）。</td>
+          <td class="verdict fails">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M4 4l8 8M12 4l-8 8" />
+  </svg>
+  不成立
+</td>
+
+        </tr>
+        <tr>
+          <th scope="row">從工作經驗能觀察到薪資隨時間有明顯提升</th>
+          <td>起薪至少 4 萬的比例隨要求年資一路上升：不拘 64%、2 年 78%、5 年以上 100%。</td>
+          <td class="verdict holds">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M3 8.5l3.2 3.2L13 4.8" />
+  </svg>
+  成立
+</td>
+
+        </tr>
+        <tr>
+          <th scope="row">過半數(54%)的職缺薪資範圍落在33k~47k區間，因此在面談薪資時，可以此為參考</th>
+          <td>54% 算得出來，但只算了有寫薪水的職缺。資料職缺有 61% 寫面議，把它們算進來，落在這個區間的比例可能是 21% 到 82% 之間的任何數字。75% 的職缺起薪至少 4 萬，拿 33k 當談薪的起點會開太低。</td>
+          <td class="verdict fails">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M4 4l8 8M12 4l-8 8" />
+  </svg>
+  不成立
+</td>
+
+        </tr>
+        <tr>
+          <th scope="row">在工作5年以上，有充足經驗後，能預期薪資有顯著成長幅度</th>
+          <td>方向沒錯，要求 5 年以上的職缺全部起薪至少 4 萬。幅度就說不準了：6 月有寫薪水的只有 8 筆，起薪中位數 71,000 元，95% 信賴區間從 45,000 到 108,333 元；5 月也只有 8 筆，中位數 60,000 元。</td>
+          <td class="verdict partly">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M3 8h10" />
+  </svg>
+  部分成立
+</td>
+
+        </tr>
+      </tbody>
+    </table>
+
+    <figure data-figure="old-levels">
+      <figcaption>
+        <h3>2022 年 5 月的資料職缺怎麼寫薪水</h3>
+        <p>以每個職缺的起薪下限分類。</p>
+        <ul class="legend">
+  <li><span class="key hidden-pay"></span>面議（依法至少 4 萬）</li>
+  <li><span class="key above"></span>寫明，4 萬以上</li>
+  <li><span class="key below"></span>寫明，未滿 4 萬</li>
+</ul>
+
+      </figcaption>
+      <table class="chart wide-label">
+        <thead><tr><th scope="col">職缺</th><th scope="col">粗體數字是兩塊藍色的合計</th><th scope="col" class="num">職缺數</th></tr></thead>
+        <tbody data-marks><tr><th scope="row">104 資料職缺</th><td class="plot">
+  <div class="stack-row">
+    <div class="stack">
+      <span class="level hidden-pay" style="--v: 0.6105" data-value="61%" data-note="面議（依法至少 4 萬）：279 個職缺"><span>61%</span></span>
+      <span class="level above" style="--v: 0.1422" data-value="14%" data-note="寫明，4 萬以上：65 個職缺"><span>14%</span></span>
+      <span class="level below" style="--v: 0.2473" data-value="25%" data-note="寫明，未滿 4 萬：113 個職缺"><span>25%</span></span>
+    </div>
+    <span class="value">75%</span>
+  </div>
+</td>
+<td class="num">457</td></tr></tbody>
+      </table>
+    </figure>
+    <figure data-figure="old-years">
+  <figcaption><h3>2022 年 5 月的資料職缺，依最低年資</h3></figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">最低年資</th><th scope="col">起薪至少 4 萬的比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">起薪中位數</th></tr></thead>
+    <tbody data-marks>
+      <tr><th scope="row">不拘</th><td class="plot share">
+  <div class="track" style="--v: 0.6402; --l: 0.5644; --h: 0.7097" data-value="64%" data-note="105／164 個職缺，95% 信賴區間 56%–71%">
+    <span class="bar"></span><span class="ci"></span><span class="value">64%</span>
+  </div>
+</td>
+<td class="num extra">164</td><td class="num"><div data-value="35,000 元" data-note="75 個有寫薪水的職缺，95% 信賴區間 32,000–35,000 元">35,000</div></td>
+</tr>
+      <tr><th scope="row">1 年</th><td class="plot share">
+  <div class="track" style="--v: 0.7302; --l: 0.6097; --h: 0.8242" data-value="73%" data-note="46／63 個職缺，95% 信賴區間 61%–82%">
+    <span class="bar"></span><span class="ci"></span><span class="value">73%</span>
+  </div>
+</td>
+<td class="num extra">63</td><td class="num"><div data-value="38,000 元" data-note="31 個有寫薪水的職缺，95% 信賴區間 35,000–41,667 元">38,000</div></td>
+</tr>
+      <tr><th scope="row">2 年</th><td class="plot share">
+  <div class="track" style="--v: 0.7788; --l: 0.6900; --h: 0.8479" data-value="78%" data-note="81／104 個職缺，95% 信賴區間 69%–85%">
+    <span class="bar"></span><span class="ci"></span><span class="value">78%</span>
+  </div>
+</td>
+<td class="num extra">104</td><td class="num"><div data-value="36,500 元" data-note="40 個有寫薪水的職缺，95% 信賴區間 35,000–40,000 元">36,500</div></td>
+</tr>
+      <tr><th scope="row">3–4 年</th><td class="plot share">
+  <div class="track" style="--v: 0.8511; --l: 0.7654; --h: 0.9092" data-value="85%" data-note="80／94 個職缺，95% 信賴區間 77%–91%">
+    <span class="bar"></span><span class="ci"></span><span class="value">85%</span>
+  </div>
+</td>
+<td class="num extra">94</td><td class="num"><div data-value="36,500 元" data-note="24 個有寫薪水的職缺，95% 信賴區間 35,000–41,000 元">36,500</div></td>
+</tr>
+      <tr><th scope="row">5 年以上</th><td class="plot share">
+  <div class="track" style="--v: 1.0000; --l: 0.8928; --h: 1.0000" data-value="100%" data-note="32／32 個職缺，95% 信賴區間 89%–100%">
+    <span class="bar"></span><span class="ci"></span><span class="value">100%</span>
+  </div>
+</td>
+<td class="num extra">32</td><td class="num"><div data-value="60,000 元" data-note="8 個有寫薪水的職缺，95% 信賴區間 40,000–108,333 元">60,000</div></td>
+</tr>
+    </tbody>
+  </table>
+</figure>
+
+    <figure data-figure="old-education">
+  <figcaption><h3>2022 年 5 月的資料職缺，依最低學歷</h3></figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">最低學歷</th><th scope="col">起薪至少 4 萬的比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">起薪中位數</th></tr></thead>
+    <tbody data-marks>
+      <tr><th scope="row">大學</th><td class="plot share">
+  <div class="track" style="--v: 0.7410; --l: 0.6913; --h: 0.7851" data-value="74%" data-note="246／332 個職缺，95% 信賴區間 69%–79%">
+    <span class="bar"></span><span class="ci"></span><span class="value">74%</span>
+  </div>
+</td>
+<td class="num extra">332</td><td class="num"><div data-value="35,000 元" data-note="131 個有寫薪水的職缺，95% 信賴區間 35,000–38,000 元">35,000</div></td>
+</tr>
+      <tr><th scope="row">碩士</th><td class="plot share">
+  <div class="track" style="--v: 0.9286; --l: 0.8302; --h: 0.9719" data-value="93%" data-note="52／56 個職缺，95% 信賴區間 83%–97%">
+    <span class="bar"></span><span class="ci"></span><span class="value">93%</span>
+  </div>
+</td>
+<td class="num extra">56</td><td class="num"><div data-value="40,000 元" data-note="9 個有寫薪水的職缺，95% 信賴區間 32,000–60,000 元">40,000</div></td>
+</tr>
+    </tbody>
+  </table>
+</figure>
+
+    <p class="note">起薪中位數只計有寫薪水的職缺，會比實際低。2022 年的資料來自 104，2026 年的來自其他平台，兩邊的職缺組成不同，不能直接相減當成四年來的變化。</p>
+  </div>
+</section>
+
+<section id="method" class="wrap part">
+  <div class="side">
+    <h2>資料怎麼來、<wbr>怎麼算？</h2>
+  </div>
+  <div class="body prose">
+    <h3>來源</h3>
+    <table class="sources">
+      <thead><tr><th scope="col">來源</th><th scope="col">用在哪裡</th><th scope="col" class="num">數量</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.yourator.co/jobs">Yourator</a></th><td>資料職缺、同平台的全部職缺。只取職稱、公司、地點、條件、薪資這些事實，不保存徵才文案。</td><td class="num">3,653 筆</td></tr>
+        <tr><th scope="row"><a href="https://data.gov.tw/dataset/44062">台灣就業通職缺</a></th><td>全體就業市場，以及少量資料職缺。勞動部勞動力發展署提供。</td><td class="num">33,185 筆</td></tr>
+        <tr><th scope="row"><a href="https://data.gov.tw/dataset/41692">職類別薪資調查</a></th><td>在職員工的薪資。勞動部提供。</td><td class="num">5 個行業</td></tr>
+        <tr><th scope="row">104 人力銀行</th><td>2022 年抓下來的舊檔，用來重新檢驗當年的結論。</td><td class="num">3,638 筆</td></tr>
+      </tbody>
+    </table>
+    <p>兩份勞動部資料依<a href="https://data.gov.tw/license">政府資料開放授權條款第&nbsp;1 版</a>使用。</p>
+
+    <h3>為什麼沒有 104 的新資料</h3>
+    <p>2026 年 12 月實測，104 對自動化程式回應 403，頁面寫著「104 不支援以自動化工具使用網站」。這個專案不繞過這個限制，改用其他可以公開取用的來源。</p>
+
+    <h3>怎麼判斷是不是資料職</h3>
+    <p>先看職稱，例如資料分析師、BI 工程師、資料工程師、機器學習工程師。職稱模糊的，例如「數據營運專員」，要內文同時提到資料分析和兩種以上的分析工具才算。同公司、同職稱、同薪資，只差縣市的刊登算同一個，所以 93 筆刊登算成 86 個職缺。</p>
+
+    <h3>薪資怎麼算</h3>
+    <p>一律看起薪下限。上限有時寫成「37,500～475,000」這種連業績獎金都算進去的數字，取平均不代表任何人領到的薪水。年薪除以 12；時薪不換算；換算後低於最低工資的，視為填錯單位，不列入。</p>
+
+    <h3>判斷得準不準</h3>
+    <p>核對由 AI 助理逐筆閱讀完成，沒有第二人複查。2022 年抽 300 筆職稱：判為資料職的 150 筆約 98% 正確，判為不是的 150 筆漏掉 1 筆。2026 年讀了內文：39 個模糊職稱有 38 個判斷正確；79 個資料職缺的年資和學歷各有 78 個解析正確。規則就是對照這些職缺調整的，遇到新的寫法，準確度會低一些。</p>
+
+    <h3>統計方法</h3>
+    <p>比例用 Wilson 信賴區間，中位數用次序統計量信賴區間，學歷差異用依年資分層的排列檢定。這三種方法都不假設薪資呈常態分布。</p>
+
+    <h3>解讀時要注意</h3>
+    <ul>
+      <li>把面議算成至少 4 萬，前提是雇主守法。如果有人違規，實際比例會低一些。</li>
+      <li>資料職缺只有 86 個，又集中在少數雇主，篩選後數字會更不穩定。</li>
+      <li>這是 12 月 25 日一天的狀況，沒有季節或趨勢資訊。</li>
+      <li>技能是比對內文關鍵字得到的。內文沒寫的技能，不代表工作用不到。</li>
+      <li>Yourator 的年資和學歷是從內文解析的，「1～2 年經驗或大學畢」這種二擇一的寫法會判斷錯。</li>
+    </ul>
+    <p>程式、測試和整理後的資料都在 <a href="https://github.com/Taocheng-Lin/104JobBank_DataAnalystsJob_Analysis-Project_03">GitHub</a>。</p>
+  </div>
+</section>
+</main>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script type="application/json" id="data">{"jobs": [{"source": "Yourator", "title": "Senior API & Data Integration Engineer", "company": "WONDERLAND", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["AWS", "CI/CD", "ETL", "Git", "Python", "SQL", "Snowflake"], "posted": "2026-12-25", "url": "https://www.yourator.co/companies/WONDERLAND/jobs/47813", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "OPPO_運營管理/數據分析專員", "company": "薩摩亞商新茂環球有限公司台灣分公司", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "大學", "skills": ["Excel", "Power BI", "視覺化／儀表板"], "posted": "2026-12-23", "url": "https://www.yourator.co/companies/oppo/jobs/49652", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資深資料科學家 | Senior Data Scientist", "company": "街口電子支付", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Airflow", "BigQuery", "Docker", "GCP", "Git", "Kubernetes", "MLOps", "Python", "SQL", "dbt"], "posted": "2026-12-22", "url": "https://www.yourator.co/companies/jkopay/jobs/48737", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資深資料工程師｜Senior Data Engineer", "company": "街口電子支付", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": null, "skills": ["AWS", "Airflow", "BigQuery", "ETL", "GCP", "Kafka", "Python", "SQL", "Scala", "Shell", "Spark", "Tableau", "視覺化／儀表板", "資料倉儲", "資料建模"], "posted": "2026-12-22", "url": "https://www.yourator.co/companies/jkopay/jobs/48719", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Data Engineering Team Lead", "company": "街口電子支付", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": null, "skills": ["AWS", "Airflow", "BigQuery", "ETL", "GCP", "Kafka", "Python", "SQL", "Scala", "Shell", "Spark", "Tableau", "視覺化／儀表板", "資料倉儲", "資料建模"], "posted": "2026-12-22", "url": "https://www.yourator.co/companies/jkopay/jobs/48703", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學家 Data Scientist R&D - 資料科學研發科 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Git", "Hadoop／Hive", "Kubernetes", "Linux", "MongoDB", "Python", "Spark", "機器學習", "深度學習", "統計"], "posted": "2026-12-21", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19756", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "CRM數據暨行銷自動化資深人員(總公司)", "company": "新光三越", "cities": ["台北市"], "family": "資料分析／BI", "period": "month", "low": 38000.0, "high": 43000.0, "min_years": null, "min_education": null, "skills": ["Looker", "Power BI", "SQL", "Tableau", "視覺化／儀表板"], "posted": "2026-12-21", "url": "https://www.yourator.co/companies/skm/jobs/49464", "postings": 1, "monthly_low": 38000.0, "level": "寫明，未滿 4 萬", "monthly_high": 43000.0}, {"source": "Yourator", "title": "會員數據暨MarTech主管(總公司)", "company": "新光三越", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": null, "skills": ["SQL", "視覺化／儀表板", "資料建模", "資料治理"], "posted": "2026-12-21", "url": "https://www.yourator.co/companies/skm/jobs/49468", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Senior Data Engineer, Virtual Insurance", "company": "AIFT", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": "大學", "skills": ["Airflow", "BigQuery", "CI/CD", "ETL", "Git", "Kafka", "LLM／生成式 AI", "SQL", "Snowflake", "機器學習", "統計", "資料倉儲", "資料治理"], "posted": "2026-12-21", "url": "https://www.yourator.co/companies/aift/jobs/46542", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Machine Learning Engineer, Vulcan", "company": "AIFT", "cities": ["台北市"], "family": "資料科學／ML", "period": "year", "low": 1300000.0, "high": 1800000.0, "min_years": null, "min_education": "大學", "skills": ["AWS", "Azure", "Docker", "ETL", "GCP", "Kubernetes", "LLM／生成式 AI", "PyTorch／TensorFlow", "Python", "機器學習"], "posted": "2026-12-21", "url": "https://www.yourator.co/companies/aift/jobs/46568", "postings": 1, "monthly_low": 108333.33333333333, "level": "寫明，4 萬以上", "monthly_high": 150000.0}, {"source": "Yourator", "title": "資料平台暨全端工程師 Data Platform & Full-Stack Engineer", "company": "前進太空股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Docker", "ETL", "Git", "Kubernetes", "Linux", "MLOps", "Python", "SQL", "機器學習", "視覺化／儀表板", "資料建模"], "posted": "2026-12-21", "url": "https://www.yourator.co/companies/spacevleo/jobs/48772", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "DN-數據分析工程師 (工作地:新竹工業區_湖口)", "company": "鴻佰科技股份有限公司", "cities": ["新竹縣"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "大學", "skills": ["C#", "Excel", "Linux", "MySQL", "Oracle", "PostgreSQL", "Python", "SQL", "Tableau"], "posted": "2026-12-18", "url": "https://www.yourator.co/companies/Ingrasys/jobs/51088", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "DN-數據獲取工程師(工作地:新竹工業區_湖口)", "company": "鴻佰科技股份有限公司", "cities": ["新竹縣"], "family": "資料工程", "period": "month", "low": 45000.0, "high": null, "min_years": 2, "min_education": "大學", "skills": ["C#", "Excel", "Java", "Linux", "Python", "資料建模"], "posted": "2026-12-18", "url": "https://www.yourator.co/companies/Ingrasys/jobs/50957", "postings": 1, "monthly_low": 45000.0, "level": "寫明，4 萬以上", "monthly_high": null}, {"source": "Yourator", "title": "DN-數據技術PM(DT) (工作地:新竹工業區_湖口)", "company": "鴻佰科技股份有限公司", "cities": ["新竹縣"], "family": "資料管理／產品", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "大學", "skills": ["C#", "Java", "Python"], "posted": "2026-12-18", "url": "https://www.yourator.co/companies/Ingrasys/jobs/50968", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "IT25061-報表與數據開發工程師｜林口廠/五股廠｜", "company": "英屬維京群島商祥茂光電科技股份有限公司台灣分公司", "cities": ["新北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 3, "min_education": "大學", "skills": ["C#", "ETL", "Excel", "Java", "SQL", "SQL Server", "統計", "視覺化／儀表板"], "posted": "2026-12-18", "url": "https://www.yourator.co/companies/ao-inc/jobs/49218", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "DATA SCIENTIST, Full Stack Development", "company": "台灣美光 Micron Taiwan", "cities": ["台中市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 3, "min_education": "大學", "skills": ["Azure", "BigQuery", "C#", "CI/CD", "GCP", "Git", "Linux", "MySQL", "Oracle", "Python", "SQL", "SQL Server", "視覺化／儀表板"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/micron/jobs/51274", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "DATABASE ADMINISTRATOR 資料庫管理師, IT_Tunglo/Tainan", "company": "台灣美光 Micron Taiwan", "cities": ["苗栗縣"], "family": "資料管理／產品", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "大學", "skills": ["Oracle", "SQL", "SQL Server"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/micron/jobs/51224", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學家(量化資料與策略支援)", "company": "優式資本 UC Capital", "cities": ["台北市"], "family": "資料科學／ML", "period": "year", "low": 1400000.0, "high": 2200000.0, "min_years": 2, "min_education": null, "skills": ["Java", "Python", "SQL", "統計"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/UCCapital/jobs/46849", "postings": 1, "monthly_low": 116666.66666666667, "level": "寫明，4 萬以上", "monthly_high": 183333.33333333334}, {"source": "Yourator", "title": "DATA SCIENTIST, AI Solutions Development", "company": "台灣美光 Micron Taiwan", "cities": ["台中市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 3, "min_education": "大學", "skills": ["AWS", "Azure", "CI/CD", "Docker", "GCP", "Git", "LLM／生成式 AI", "Python", "SQL", "視覺化／儀表板"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/micron/jobs/51275", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Sr. Strategic Category Analyst, Procurement", "company": "台灣美光 Micron Taiwan", "cities": ["台中市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 8, "min_education": "大學", "skills": ["Excel", "Power BI", "Python", "SQL", "Tableau", "視覺化／儀表板", "資料倉儲"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/micron/jobs/51182", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "統一超商【資深資料工程師】(uniopen客戶資料平台CDP)", "company": "統一超商 7-ELEVEN", "cities": ["台北市"], "family": "資料工程", "period": "month", "low": 50000.0, "high": 120000.0, "min_years": 5, "min_education": "大學", "skills": ["AWS", "Airflow", "Azure", "BigQuery", "CI/CD", "Docker", "ETL", "Flink", "GCP", "Java", "Kafka", "Kubernetes", "MLOps", "Python", "Scala", "Snowflake", "Spark", "資料建模", "資料治理"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/7ELEVEn/jobs/43707", "postings": 1, "monthly_low": 50000.0, "level": "寫明，4 萬以上", "monthly_high": 120000.0}, {"source": "Yourator", "title": "數據分析師 (市場情報應用)", "company": "統一超商 7-ELEVEN", "cities": ["台北市"], "family": "資料分析／BI", "period": "month", "low": 37000.0, "high": 90000.0, "min_years": 3, "min_education": null, "skills": ["BigQuery", "ETL", "Looker", "SQL", "Tableau", "視覺化／儀表板"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/7ELEVEn/jobs/47835", "postings": 1, "monthly_low": 37000.0, "level": "寫明，未滿 4 萬", "monthly_high": 90000.0}, {"source": "Yourator", "title": "【ML】Machine Learning Engineer / 機器學習工程師 (OB03)", "company": "ONElab", "cities": ["台北市"], "family": "資料科學／ML", "period": "month", "low": 62162.0, "high": 105746.0, "min_years": 1, "min_education": "大學", "skills": ["NoSQL", "PyTorch／TensorFlow", "Python", "R", "SQL", "scikit-learn", "機器學習", "深度學習", "統計", "視覺化／儀表板"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/ONElab/jobs/48547", "postings": 1, "monthly_low": 62162.0, "level": "寫明，4 萬以上", "monthly_high": 105746.0}, {"source": "Yourator", "title": "DATABASE ADMINISTRATOR, IT", "company": "台灣美光 Micron Taiwan", "cities": ["苗栗縣"], "family": "資料管理／產品", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "大學", "skills": ["Oracle", "SQL", "SQL Server"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/micron/jobs/51168", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Senior Data Scientist", "company": "台灣美光 Micron Taiwan", "cities": ["桃園市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": "大學", "skills": ["GCP", "LLM／生成式 AI", "Python", "SQL", "機器學習", "統計", "資料建模", "資料治理"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/micron/jobs/51257", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "SR. DATA SCIENTIST, ASSEMBLY & TEST", "company": "台灣美光 Micron Taiwan", "cities": ["台中市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": "碩士", "skills": ["Git", "LLM／生成式 AI", "NoSQL", "Snowflake", "機器學習"], "posted": "2026-12-17", "url": "https://www.yourator.co/companies/micron/jobs/51273", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "數據維運工程師 Data Engineer -數據科技科(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["CI/CD", "Docker", "Hadoop／Hive", "Kafka", "Kubernetes", "Linux", "MongoDB", "NoSQL", "Oracle", "Python", "SQL", "Shell", "Spark"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19728", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "商業數據分析師 BA/Business Analyst -數據科技(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Python", "R", "SAS", "SQL", "機器學習", "統計"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19761", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "數據架構規劃 – 資料模型規劃師(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料管理／產品", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": null, "skills": ["ETL", "Oracle", "資料倉儲", "資料建模"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19838", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "數據應用開發 – 助理數據架構師(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["CI/CD", "Docker", "Git", "Hadoop／Hive", "Java", "Linux", "Python", "SQL", "Scala", "Shell", "機器學習", "深度學習", "統計", "資料建模"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19839", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "人力資源數據分析師 (People Analytics)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Git", "PostgreSQL", "Power BI", "Python", "R", "SQL", "Tableau", "scikit-learn", "機器學習", "統計", "視覺化／儀表板"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/34506", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學分析師 Data Scientist - 人工智慧科技 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["AWS", "LLM／生成式 AI", "MLOps", "PyTorch／TensorFlow", "Python", "scikit-learn", "機器學習", "深度學習"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/37434", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學家 Data Scientist-數據科技(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Hadoop／Hive", "Python", "SQL", "Spark", "機器學習", "深度學習", "統計", "視覺化／儀表板"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19822", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "東南亞金融科技發展-商業分析師（數數發中心, DDT）", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Python", "SQL", "機器學習", "統計"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/24120", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學工程師 ( K8s 平台產品開發 ) -資料科學研發科 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["ETL", "Hadoop／Hive", "Kubernetes", "Linux", "MongoDB", "Python", "Scala", "Spark", "機器學習", "深度學習"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/25207", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "雲端數據管理師- 雲端數據發展 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料管理／產品", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["AWS", "ETL", "Python", "SQL", "資料倉儲", "資料治理"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/32753", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "雲端數據平台管理師- 雲端數據發展 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料管理／產品", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["AWS", "CI/CD", "MLOps", "資料倉儲"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/32779", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "雲端數據架構師 - 雲端數據發展 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": null, "skills": ["AWS", "GCP", "Hadoop／Hive", "NoSQL", "SQL", "資料治理"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/32781", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學工程師 ( 數據產品前端開發 ) - 資料科學研發科 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Hadoop／Hive", "Kubernetes", "Linux", "MongoDB", "Python", "Spark"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/32782", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "數據應用工程師 Data Engineer -數據科技科(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["AWS", "Airflow", "ETL", "GCP", "Git", "Hadoop／Hive", "Linux", "Power BI", "Python", "SQL", "Shell", "Spark", "Tableau", "視覺化／儀表板"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19724", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料 / BI工程師 (台北總公司) *擴大徵才*", "company": "碁富食品股份有限公司", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 1, "min_education": "專科", "skills": ["AWS", "Azure", "ETL", "GCP", "Kafka", "Looker", "MySQL", "Power BI", "Python", "SQL", "SQL Server", "Shell", "Tableau", "視覺化／儀表板", "資料倉儲", "資料建模", "資料治理"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/kklife/jobs/50625", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "數據軟體工程師 Data Engineer -數據科技科(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 1, "min_education": null, "skills": ["AWS", "Airflow", "CI/CD", "Docker", "Flink", "GCP", "Git", "Hadoop／Hive", "Kafka", "Kubernetes", "Linux", "MLOps", "MongoDB", "Python", "Shell", "Spark"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19808", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資深資料科學分析師 Data Scientist - 集團徵才 - 數據科技(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": null, "skills": ["Python", "機器學習", "深度學習", "統計"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/25883", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料倉儲工程師 Data Engineer -數據科技科(數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["ETL", "Hadoop／Hive", "Python", "SQL", "資料倉儲", "資料建模"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19814", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學工程師（Python/Java/Scala 程式開發）- 資料科學研發科 (數數發中心, DDT)", "company": "國泰金控 Cathay Financial Holdings", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Docker", "Flink", "Hadoop／Hive", "Java", "Kafka", "Linux", "MongoDB", "NoSQL", "Oracle", "Python", "SQL", "Scala", "Spark", "機器學習", "深度學習", "統計"], "posted": "2026-12-16", "url": "https://www.yourator.co/companies/Cathay-Financial-Holding/jobs/19757", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "PA1497 AI機器學習工程師", "company": "仁寶電腦工業股份有限公司", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "大學", "skills": ["AWS", "Azure", "Docker", "GCP", "Git", "LLM／生成式 AI", "PyTorch／TensorFlow", "Python", "機器學習"], "posted": "2026-12-13", "url": "https://www.yourator.co/companies/compal/jobs/47099", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "PA0496 車用電子AI影像資料處理工程師(內湖)", "company": "仁寶電腦工業股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "碩士", "skills": ["Git", "Linux", "MLOps", "Python", "SQL"], "posted": "2026-12-13", "url": "https://www.yourator.co/companies/compal/jobs/47120", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "PB0554 AI機器學習設計經理(內湖)", "company": "仁寶電腦工業股份有限公司", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": "碩士", "skills": ["Python", "機器學習", "深度學習"], "posted": "2026-12-13", "url": "https://www.yourator.co/companies/compal/jobs/47134", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "PD0764 大數據架構師_理級(內湖)", "company": "仁寶電腦工業股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": "大學", "skills": ["ETL", "Flink", "Hadoop／Hive", "Java", "Kafka", "Python", "Spark", "資料倉儲", "資料治理"], "posted": "2026-12-13", "url": "https://www.yourator.co/companies/compal/jobs/46997", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "PD0760 AI 資料科學家_理級(內湖)", "company": "仁寶電腦工業股份有限公司", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 5, "min_education": "大學", "skills": ["Docker", "LLM／生成式 AI", "MLOps", "PyTorch／TensorFlow", "Python", "scikit-learn", "機器學習", "深度學習", "統計", "資料建模"], "posted": "2026-12-13", "url": "https://www.yourator.co/companies/compal/jobs/46996", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "PB0553 AI機器學習工程師(內湖)", "company": "仁寶電腦工業股份有限公司", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "碩士", "skills": ["Python", "機器學習", "深度學習"], "posted": "2026-12-13", "url": "https://www.yourator.co/companies/compal/jobs/47133", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "數據工程師｜打造零售界的神級Data Build", "company": "統一資訊股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 1, "min_education": "專科", "skills": ["AWS", "Azure", "BigQuery", "Docker", "ETL", "GCP", "Java", "Kubernetes", "NoSQL", "PostgreSQL", "Python", "SQL", "scikit-learn", "機器學習", "資料倉儲"], "posted": "2026-12-11", "url": "https://www.yourator.co/companies/pic-net/jobs/48884", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "雲端應用數據工程師｜打造零售產業的智慧雲端數據平台", "company": "統一資訊股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "大學", "skills": ["AWS", "Azure", "CI/CD", "Docker", "ETL", "GCP", "Java", "Linux", "Looker", "NoSQL", "Python", "SQL", "Spark", "機器學習"], "posted": "2026-12-11", "url": "https://www.yourator.co/companies/pic-net/jobs/47704", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "AI Data Engineer", "company": "統一資訊股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 1, "min_education": "大學", "skills": ["AWS", "Azure", "BigQuery", "GCP", "Kubernetes", "LLM／生成式 AI", "NoSQL", "Python", "SQL"], "posted": "2026-12-11", "url": "https://www.yourator.co/companies/pic-net/jobs/48874", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "異常監控分析專員", "company": "台新新光金控_台新國際商業銀行", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": null, "skills": ["Python", "SQL"], "posted": "2026-12-11", "url": "https://www.yourator.co/companies/taishinbank/jobs/41999", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "AI/Perception/Robotics Learning Engineer 人工智慧/感知/機器人機器學習工程師", "company": "神農氏 SHENNONGSHI.AI", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": "碩士", "skills": ["C++", "MLOps", "PyTorch／TensorFlow", "Python", "機器學習", "深度學習"], "posted": "2026-11-15", "url": "https://www.yourator.co/companies/shinfangglobal/jobs/48045", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料科學家【資訊技術服務處】", "company": "佳世達集團", "cities": ["台北市"], "family": "資料科學／ML", "period": "month", "low": 30000.0, "high": 60000.0, "min_years": 1, "min_education": "大學", "skills": ["PyTorch／TensorFlow", "Python", "R", "SQL", "機器學習", "統計", "資料建模"], "posted": "2026-12-09", "url": "https://www.yourator.co/companies/QISDA/jobs/49594", "postings": 1, "monthly_low": 30000.0, "level": "寫明，未滿 4 萬", "monthly_high": 60000.0}, {"source": "Yourator", "title": "大數據分析/後端軟體工程師 _16307", "company": "PEGATRON", "cities": ["桃園市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "碩士", "skills": ["Docker", "Git", "MongoDB", "Python", "統計", "資料建模"], "posted": "2026-12-07", "url": "https://www.yourator.co/companies/pegatroncorp/jobs/50037", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "【2027研發替代役】Machine Learning Engineer", "company": "PEGATRON", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "碩士", "skills": ["機器學習"], "posted": "2026-12-07", "url": "https://www.yourator.co/companies/pegatroncorp/jobs/50146", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Machine Learning Engineer_16344", "company": "PEGATRON", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "大學", "skills": ["機器學習", "深度學習"], "posted": "2026-12-07", "url": "https://www.yourator.co/companies/pegatroncorp/jobs/50057", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "【技術】數據工程師 Data Engineer", "company": "PChome Online 網路家庭", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Airflow", "BigQuery", "CI/CD", "Docker", "ETL", "GCP", "Git", "Hadoop／Hive", "Java", "Kafka", "Kubernetes", "LLM／生成式 AI", "Linux", "MongoDB", "MySQL", "PostgreSQL", "Python", "SQL", "Scala", "Shell", "Spark", "dbt", "視覺化／儀表板", "資料倉儲", "資料建模", "資料治理"], "posted": "2026-12-01", "url": "https://www.yourator.co/companies/PChome/jobs/40514", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "【經營管理】商業分析師 Business Analyst（專案組）", "company": "PChome Online 網路家庭", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": null, "skills": ["Excel", "Looker", "Python", "SQL", "機器學習", "視覺化／儀表板", "資料治理"], "posted": "2026-12-01", "url": "https://www.yourator.co/companies/PChome/jobs/40519", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "【技術】資深資料工程師 (Sr. Data Engineer)", "company": "PChome Online 網路家庭", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Airflow", "BigQuery", "CI/CD", "Docker", "ETL", "GCP", "Git", "Hadoop／Hive", "Java", "Kafka", "Kubernetes", "LLM／生成式 AI", "Linux", "MongoDB", "MySQL", "PostgreSQL", "Python", "SQL", "Scala", "Shell", "Spark", "dbt", "視覺化／儀表板", "資料倉儲", "資料建模", "資料治理"], "posted": "2026-12-01", "url": "https://www.yourator.co/companies/PChome/jobs/48659", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "【TENG1402】Data Engineer", "company": "SHOPLINE 商線科技股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["AWS", "Airflow", "BigQuery", "Docker", "ETL", "Flink", "GCP", "Kafka", "Kubernetes", "MongoDB", "NoSQL", "PostgreSQL", "Python", "SQL", "視覺化／儀表板", "資料倉儲"], "posted": "2026-11-29", "url": "https://www.yourator.co/companies/shopline/jobs/32467", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "【TPD0603】Data Product Manager 數據產品經理", "company": "SHOPLINE 商線科技股份有限公司", "cities": ["台北市"], "family": "資料管理／產品", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["SQL"], "posted": "2026-11-29", "url": "https://www.yourator.co/companies/shopline/jobs/47814", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "【TENG1502】Senior Data Engineer", "company": "SHOPLINE 商線科技股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["AWS", "Airflow", "BigQuery", "Docker", "ETL", "Flink", "GCP", "Kafka", "Kubernetes", "Linux", "MongoDB", "MySQL", "NoSQL", "PostgreSQL", "Python", "SQL", "視覺化／儀表板"], "posted": "2026-11-29", "url": "https://www.yourator.co/companies/shopline/jobs/41209", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "[RD-0049]數據工程師 Data Engineer", "company": "WebComm 偉康科技", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 1, "min_education": null, "skills": ["AWS", "BigQuery", "ETL", "GCP", "Kubernetes", "Linux", "Oracle", "PostgreSQL", "Python", "SQL", "SQL Server", "Shell", "資料倉儲"], "posted": "2026-11-26", "url": "https://www.yourator.co/companies/WebComm/jobs/21459", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "[RD-0064]數據工程師 Data Engineer (具備Elasticsearch技術尤佳)", "company": "WebComm 偉康科技", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 1, "min_education": "大學", "skills": ["LLM／生成式 AI", "Linux", "Python", "SQL", "Shell", "視覺化／儀表板", "資料治理"], "posted": "2026-11-26", "url": "https://www.yourator.co/companies/WebComm/jobs/37867", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "BI 數據分析工程師", "company": "United Orthopedic Corporation", "cities": ["高雄市", "新竹市", "新北市"], "family": "資料分析／BI", "period": "month", "low": 40000.0, "high": 60000.0, "min_years": 2, "min_education": "大學", "skills": ["C#", "ETL", "Excel", "Power BI", "Python", "SQL", "SQL Server", "Tableau", "機器學習", "視覺化／儀表板", "資料倉儲", "資料建模"], "posted": "2026-11-24", "url": "https://www.yourator.co/companies/unitedorthopedic/jobs/49082", "postings": 3, "monthly_low": 40000.0, "level": "寫明，4 萬以上", "monthly_high": 60000.0}, {"source": "Yourator", "title": "資料整合工程師(Data Integration 工程師)", "company": "United Orthopedic Corporation", "cities": ["新竹市", "高雄市", "新北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "大學", "skills": ["AWS", "Airflow", "Azure", "C#", "ETL", "GCP", "Kafka", "Oracle", "PostgreSQL", "Power BI", "Python", "SQL", "SQL Server", "機器學習", "資料倉儲", "資料治理"], "posted": "2026-11-24", "url": "https://www.yourator.co/companies/unitedorthopedic/jobs/49010", "postings": 3, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Data Engineer / Analyst", "company": "Flexii | 飛來速科技股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "month", "low": 80000.0, "high": 100000.0, "min_years": 5, "min_education": null, "skills": ["Airflow", "BigQuery", "ETL", "GCP", "Git", "Looker", "MongoDB", "NoSQL", "PostgreSQL", "Power BI", "SQL", "Snowflake", "Tableau", "scikit-learn", "機器學習", "視覺化／儀表板"], "posted": "2026-11-24", "url": "https://www.yourator.co/companies/flexii/jobs/48286", "postings": 1, "monthly_low": 80000.0, "level": "寫明，4 萬以上", "monthly_high": 100000.0}, {"source": "Yourator", "title": "[RD] 物聯網資料工程師 AIoT Data Engineer (hybrid)", "company": "慧景科技thingnario", "cities": ["台北市"], "family": "資料工程", "period": "year", "low": 1400000.0, "high": 2000000.0, "min_years": null, "min_education": null, "skills": ["AWS", "Azure", "Docker", "ETL", "GCP", "Git", "Kafka", "Kubernetes", "Linux", "MySQL", "NoSQL", "Python", "SQL", "Spark"], "posted": "2026-11-23", "url": "https://www.yourator.co/companies/thingnario/jobs/40187", "postings": 1, "monthly_low": 116666.66666666667, "level": "寫明，4 萬以上", "monthly_high": 166666.66666666666}, {"source": "Yourator", "title": "電商資料分析 PM", "company": "Hour Loop 飛輪電商", "cities": ["高雄市", "台中市", "台南市", "台北市"], "family": "資料分析／BI", "period": "month", "low": 50000.0, "high": null, "min_years": null, "min_education": null, "skills": ["Excel", "Looker", "Power BI", "Python", "R", "SQL", "Tableau"], "posted": "2026-11-22", "url": "https://www.yourator.co/companies/hourloop/jobs/41366", "postings": 4, "monthly_low": 50000.0, "level": "寫明，4 萬以上", "monthly_high": null}, {"source": "Yourator", "title": "資深AI/機器學習研發工程師｜Senior AI/ML Engineer", "company": "Profet AI 杰倫智能科技股份有限公司", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Docker", "Git", "Linux", "PyTorch／TensorFlow", "Python", "scikit-learn", "機器學習"], "posted": "2026-11-17", "url": "https://www.yourator.co/companies/profetai/jobs/47420", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "AI/機器學習研發工程師｜ AI/ML Engineer", "company": "Profet AI 杰倫智能科技股份有限公司", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": null, "skills": ["Git", "Linux", "PyTorch／TensorFlow", "Python", "scikit-learn", "機器學習"], "posted": "2026-11-17", "url": "https://www.yourator.co/companies/profetai/jobs/46746", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "Machine Learning Engineer - Robot Manipulation 機器學習工程師 - 機器人操控", "company": "神農氏 SHENNONGSHI.AI", "cities": ["台北市"], "family": "資料科學／ML", "period": "negotiable", "low": null, "high": null, "min_years": null, "min_education": "碩士", "skills": ["C++", "PyTorch／TensorFlow", "Python", "機器學習", "深度學習"], "posted": "2026-11-15", "url": "https://www.yourator.co/companies/shinfangglobal/jobs/34043", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "數位科技處-數據工程師", "company": "永豐商業銀行股份有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": null, "skills": ["ETL", "Python", "SQL", "Tableau", "視覺化／儀表板", "資料倉儲", "資料治理"], "posted": "2026-11-14", "url": "https://www.yourator.co/companies/sinopac/jobs/38451", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "資料庫管理師", "company": "優式資本 UC Capital", "cities": ["台北市"], "family": "資料管理／產品", "period": "year", "low": 1200000.0, "high": 3000000.0, "min_years": 3, "min_education": null, "skills": ["C#", "CI/CD", "Oracle", "Python", "SQL", "SQL Server"], "posted": "2026-11-12", "url": "https://www.yourator.co/companies/UCCapital/jobs/42110", "postings": 1, "monthly_low": 100000.0, "level": "寫明，4 萬以上", "monthly_high": 250000.0}, {"source": "Yourator", "title": "D635 MyVideo 數據分析師(可遠端工作)", "company": "台灣大哥大", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 3, "min_education": null, "skills": ["Python", "R", "SQL", "Tableau", "視覺化／儀表板"], "posted": "2026-05-04", "url": "https://www.yourator.co/companies/taiwanmobile/jobs/47348", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "Yourator", "title": "107 資料分析/數據工程師(可遠端工作)", "company": "台灣大哥大", "cities": ["台北市"], "family": "資料工程", "period": "year", "low": 810000.0, "high": 1080000.0, "min_years": null, "min_education": null, "skills": ["AWS", "Azure", "CI/CD", "Docker", "ETL", "GCP", "LLM／生成式 AI", "MLOps", "PostgreSQL", "Power BI", "PyTorch／TensorFlow", "Python", "SQL", "SQL Server", "Tableau", "scikit-learn", "機器學習", "深度學習", "視覺化／儀表板", "資料倉儲"], "posted": "2026-01-30", "url": "https://www.yourator.co/companies/taiwanmobile/jobs/25039", "postings": 1, "monthly_low": 67500.0, "level": "寫明，4 萬以上", "monthly_high": 90000.0}, {"source": "台灣就業通", "title": "廣告投放暨數據分析管理師", "company": "全鋒汽車股份有限公司", "cities": ["台北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 3, "min_education": "專科", "skills": ["視覺化／儀表板"], "posted": "2026-12-11", "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1236&HIRE_ID=14875979", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "台灣就業通", "title": "ETL數據工程師", "company": "指南動力有限公司", "cities": ["台北市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "專科", "skills": ["ETL", "SQL", "SQL Server"], "posted": "2026-11-23", "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=497576&HIRE_ID=14801017", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "台灣就業通", "title": "數據分析經理", "company": "仲量聯行股份有限公司", "cities": ["新北市"], "family": "資料分析／BI", "period": "negotiable", "low": null, "high": null, "min_years": 0, "min_education": "大學", "skills": ["Looker", "Python", "SQL", "視覺化／儀表板"], "posted": "2026-11-02", "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=674455&HIRE_ID=14778987", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "台灣就業通", "title": "A450 商業數據工程師-", "company": "台亞半導體股份有限公司", "cities": ["新竹市"], "family": "資料工程", "period": "negotiable", "low": null, "high": null, "min_years": 2, "min_education": "大學", "skills": ["SQL", "統計", "視覺化／儀表板"], "posted": "2026-09-15", "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=150084&HIRE_ID=14665855", "postings": 1, "monthly_low": null, "level": "面議（依法至少 4 萬）", "monthly_high": null}, {"source": "台灣就業通", "title": "E3000 物流營運分析維運/專員(台南地區)(存貨控制課)", "company": "富邦媒體科技股份有限公司", "cities": ["台南市"], "family": "資料分析／BI", "period": "month", "low": 38000.0, "high": null, "min_years": 0, "min_education": "專科", "skills": ["Excel", "Python", "SQL"], "posted": "2026-11-19", "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=413115&HIRE_ID=14825273", "postings": 1, "monthly_low": 38000.0, "level": "寫明，未滿 4 萬", "monthly_high": null}, {"source": "台灣就業通", "title": "數據分析工程師", "company": "馗鼎奈米科技股份有限公司", "cities": ["台南市"], "family": "資料分析／BI", "period": "month", "low": 40000.0, "high": 65000.0, "min_years": 1, "min_education": "碩士", "skills": ["Python", "機器學習", "深度學習", "統計", "視覺化／儀表板"], "posted": "2026-11-11", "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=901261&HIRE_ID=14808309", "postings": 1, "monthly_low": 40000.0, "level": "寫明，4 萬以上", "monthly_high": 65000.0}], "bands": [["不拘", 0, 0], ["1 年", 1, 1], ["2 年", 2, 2], ["3–4 年", 3, 4], ["5 年以上", 5, 99]], "educations": ["不拘", "高中職以下", "專科", "大學", "碩士", "博士"], "undisclosed": "面議（依法至少 4 萬）"}</script>
+<script>
+'use strict';
+
+// 只做一件事：依篩選條件從內嵌的職缺裡挑出符合的，重新計數、重畫圖表和清單。
+// 薪資分級、年資分組這些定義都由 Python 給，這裡不另外定義一次。
+
+const { jobs, bands, educations, undisclosed } = JSON.parse(
+  document.getElementById('data').textContent,
+);
+const UNSTATED = '未註明';
+const FIRST_ROWS = { skills: 20, list: 10 };
+
+const filters = document.getElementById('filters');
+const tip = document.getElementById('tip');
+const chosen = new Set(); // 點選的技能
+const expanded = { skills: false, list: false };
+
+const $ = (selector) => document.querySelector(selector);
+const rowsOf = (figure) => $(`[data-figure="${figure}"] tbody`);
+const percent = (x) => `${Math.round(x * 100)}%`;
+const wan = (x) => String(Number((x / 10000).toFixed(1)));
+
+/** 數字和後面的中文字之間改成不斷行空白，和 Python 產生的文字一致。 */
+const keepUnits = (text) => text.replace(/(\d) (?=[一-鿿])/g, '$1\u00a0');
+
+/** 建立元素。文字一律當純文字放進去，職稱裡就算有標籤也不會被執行。 */
+function el(tag, attributes, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  node.append(...children.map((child) => (typeof child === 'string' ? keepUnits(child) : child)));
+  return node;
+}
+
+// ---------- 篩選 ----------
+
+const rank = (education) => educations.indexOf(education);
+
+/** 沒寫條件的職缺一律列出：沒寫不等於有要求。 */
+function matcher() {
+  const { family, city, years, education, q } = Object.fromEntries(new FormData(filters));
+  const words = q.toLowerCase().split(/\s+/);
+  return (job) => {
+    const text = `${job.title} ${job.company}`.toLowerCase();
+    return (
+      (!family || job.family === family) &&
+      (!city || job.cities.includes(city)) &&
+      (!years || job.min_years === null || job.min_years <= Number(years)) &&
+      (!education || job.min_education === null || rank(job.min_education) <= rank(education)) &&
+      words.every((word) => text.includes(word)) &&
+      [...chosen].every((skill) => job.skills.includes(skill))
+    );
+  };
+}
+
+/** 篩選條件寫在網址裡，可以加書籤或分享。 */
+function address() {
+  const query = new URLSearchParams();
+  for (const [name, value] of new FormData(filters)) if (value.trim()) query.set(name, value.trim());
+  if (chosen.size) query.set('skills', [...chosen].join(','));
+  return query.size ? `#jobs?${query}` : '#jobs';
+}
+
+function restore() {
+  const query = new URLSearchParams(location.hash.replace(/^#jobs\?/, ''));
+  for (const field of filters.elements) {
+    if (!field.name) continue;
+    field.value = query.get(field.name) ?? '';
+    if (field.selectedIndex === -1) field.value = ''; // 網址裡的選項不存在
+  }
+  const known = new Set(jobs.flatMap((job) => job.skills));
+  chosen.clear();
+  for (const skill of (query.get('skills') ?? '').split(',')) if (known.has(skill)) chosen.add(skill);
+}
+
+// ---------- 圖表 ----------
+
+function tally(found, namesOf) {
+  const rows = new Map();
+  for (const job of found) {
+    for (const name of namesOf(job)) {
+      if (!rows.has(name)) rows.set(name, { name, jobs: 0, companies: new Set() });
+      rows.get(name).jobs += 1;
+      rows.get(name).companies.add(job.company);
+    }
+  }
+  return rows;
+}
+
+function shareCell(count, total, name) {
+  const share = count / total;
+  return el(
+    'td',
+    { class: 'plot' },
+    el(
+      'div',
+      {
+        class: name === UNSTATED ? 'track quiet' : 'track',
+        style: `--v: ${share.toFixed(4)}; --h: ${share.toFixed(4)}`,
+        'data-value': percent(share),
+        'data-note': `${name}：${total} 個職缺裡有 ${count} 個`,
+      },
+      el('span', { class: 'bar' }),
+      el('span', { class: 'value' }, percent(share)),
+    ),
+  );
+}
+
+function drawSkills(found) {
+  const rows = [...tally(found, (job) => job.skills).values()].sort(
+    (a, b) => b.jobs - a.jobs || b.companies.size - a.companies.size || (a.name < b.name ? -1 : 1),
+  );
+  rowsOf('skills').replaceChildren(
+    ...firstRows('skills', rows, '項技能').map((row) =>
+      el(
+        'tr',
+        {},
+        el(
+          'th',
+          { scope: 'row' },
+          el(
+            'button',
+            { type: 'button', 'data-skill': row.name, 'aria-pressed': String(chosen.has(row.name)) },
+            row.name,
+          ),
+        ),
+        shareCell(row.jobs, found.length, row.name),
+        el('td', { class: 'num extra' }, String(row.jobs)),
+        el('td', { class: 'num' }, String(row.companies.size)),
+      ),
+    ),
+  );
+}
+
+/** 組別固定不變，篩選時才看得出是哪一組變多變少。 */
+function drawGroups(figure, names, namesOf) {
+  return (found) => {
+    const counts = tally(found, namesOf);
+    rowsOf(figure).replaceChildren(
+      ...names.map((name) => {
+        const count = counts.get(name)?.jobs ?? 0;
+        return el(
+          'tr',
+          {},
+          el('th', { scope: 'row' }, name),
+          shareCell(count, found.length, name),
+          el('td', { class: 'num' }, String(count)),
+        );
+      }),
+    );
+  };
+}
+
+function bandOf(job) {
+  if (job.min_years === null) return UNSTATED;
+  return bands.find(([, low, high]) => low <= job.min_years && job.min_years <= high)[0];
+}
+
+const citiesByJobs = [...tally(jobs, (job) => job.cities).values()]
+  .sort((a, b) => b.jobs - a.jobs)
+  .map((row) => row.name);
+const drawYears = drawGroups('job-years', [...bands.map(([name]) => name), UNSTATED], (job) => [
+  bandOf(job),
+]);
+const drawEducation = drawGroups(
+  'job-education',
+  [...educations.filter((level) => jobs.some((job) => job.min_education === level)), UNSTATED],
+  (job) => [job.min_education ?? UNSTATED],
+);
+const drawCities = drawGroups('job-cities', citiesByJobs, (job) => job.cities);
+
+const showsPay = (job) => job.level !== null && job.level !== undisclosed;
+const FLOOR = 40_000;
+const STEP = 50_000;
+const scaleEnd =
+  Math.ceil(
+    Math.max(STEP, ...jobs.filter(showsPay).map((job) => job.monthly_high ?? job.monthly_low)) / STEP,
+  ) * STEP;
+
+/** 5 萬那一格不標字：它緊鄰最重要的 4 萬線，兩個標籤會疊在一起。 */
+function drawScale() {
+  const label = (amount, name) =>
+    el('span', { class: name, style: `--x: ${amount / scaleEnd}` }, `${wan(amount)} 萬`);
+  $('.scale').append(label(FLOOR, 'limit'));
+  for (let amount = 2 * STEP; amount <= scaleEnd; amount += STEP) $('.scale').append(label(amount, ''));
+}
+
+function monthlyText({ monthly_low: low, monthly_high: high }) {
+  return high === null ? `${wan(low)} 萬以上` : `${wan(low)}–${wan(high)} 萬`;
+}
+
+function drawRanges(found) {
+  const rows = found.filter(showsPay).sort((a, b) => b.monthly_low - a.monthly_low);
+  $('.ranges').hidden = !rows.length;
+  $('[data-figure="ranges"] .empty').hidden = rows.length > 0;
+  rowsOf('ranges').replaceChildren(
+    ...rows.map((job) => {
+      const from = job.monthly_low / scaleEnd;
+      const to = (job.monthly_high ?? job.monthly_low) / scaleEnd;
+      return el(
+        'tr',
+        {},
+        jobCell(job),
+        el(
+          'td',
+          {},
+          el(
+            'div',
+            {
+              class: 'range',
+              style: `--step: ${STEP / scaleEnd}; --limit: ${FLOOR / scaleEnd}`,
+              'data-value': payText(job),
+              'data-note': `${job.title}，${job.company}`,
+            },
+            el('span', {
+              class: job.monthly_high === null ? 'span open' : 'span',
+              style: `--from: ${from}; --to: ${to}`,
+            }),
+          ),
+        ),
+        el('td', { class: 'num' }, monthlyText(job)),
+      );
+    }),
+  );
+}
+
+// ---------- 職缺清單 ----------
+
+function jobCell(job) {
+  const title = /^https:\/\//.test(job.url)
+    ? el('a', { href: job.url, target: '_blank', rel: 'noopener noreferrer' }, job.title)
+    : job.title;
+  return el('th', { scope: 'row' }, title, el('span', { class: 'company' }, job.company));
+}
+
+const PERIODS = { month: '月薪', year: '年薪', hour: '時薪', day: '日薪', parttime: '部分工時月薪' };
+
+function payText({ level, period, low, high }) {
+  if (level === undisclosed) return '面議';
+  if (low === null) return '未註明';
+  const inWan = low >= 10_000;
+  const amount = (x) => (inWan ? wan(x) : x.toLocaleString('en-US'));
+  const unit = inWan ? ' 萬' : ' 元';
+  const range = high === null ? `${amount(low)}${unit}以上` : `${amount(low)}–${amount(high)}${unit}`;
+  return `${PERIODS[period] ?? ''} ${range}`.trim();
+}
+
+/** 手機上沒有欄位標題，「未註明」「不拘」前面要補上是哪一項條件。 */
+function requirementCell(name, text) {
+  const bare = text === UNSTATED || text === '不拘';
+  return el('td', {}, ...(bare ? [el('span', { class: 'narrow-only' }, name)] : []), text);
+}
+
+function yearsText(years) {
+  if (years === null) return UNSTATED;
+  return years ? `${years} 年以上` : '不拘';
+}
+
+function educationText(education) {
+  if (education === null) return UNSTATED;
+  return ['不拘', '高中職以下'].includes(education) ? education : `${education}以上`;
+}
+
+function drawList(found) {
+  const rows = [...found].sort((a, b) => (a.posted < b.posted ? 1 : a.posted > b.posted ? -1 : 0));
+  rowsOf('list').replaceChildren(
+    ...firstRows('list', rows, '個職缺').map((job) =>
+      el(
+        'tr',
+        {},
+        jobCell(job),
+        el('td', {}, job.cities.join('、') || '地點未註明'),
+        requirementCell('年資', yearsText(job.min_years)),
+        requirementCell('學歷', educationText(job.min_education)),
+        el('td', {}, payText(job)),
+        el('td', {}, el('time', { datetime: job.posted }, shortDate(job.posted))),
+        el('td', {}, ...job.skills.flatMap((skill, i) => [i ? '、' : '', el('span', {}, skill)])),
+      ),
+    ),
+  );
+}
+
+function shortDate(day) {
+  const [, month, date] = day.split('-').map(Number);
+  return `${month}/${date}`;
+}
+
+/** 長清單先列前幾筆，其餘按「顯示全部」。 */
+function firstRows(name, rows, unit) {
+  const button = $(`[data-more="${name}"]`);
+  button.hidden = rows.length <= FIRST_ROWS[name];
+  button.textContent = keepUnits(
+    expanded[name] ? `只看前 ${FIRST_ROWS[name]} ${unit}` : `顯示全部 ${rows.length} ${unit}`,
+  );
+  return expanded[name] ? rows : rows.slice(0, FIRST_ROWS[name]);
+}
+
+// ---------- 更新畫面 ----------
+
+function drawCount(found) {
+  const companies = new Set(found.map((job) => job.company)).size;
+  const few = found.length && found.length < 10 ? '數量少，比例只能當參考。' : '';
+  $('#count').replaceChildren(
+    el('span', {}, `符合條件的有 ${found.length} 個職缺，來自 ${companies} 家公司。${few}`),
+    ...[...chosen].map((skill) =>
+      el(
+        'button',
+        { type: 'button', class: 'chip', 'data-skill': skill, 'aria-label': `取消技能 ${skill}` },
+        skill,
+      ),
+    ),
+  );
+}
+
+function render() {
+  const found = jobs.filter(matcher());
+  drawCount(found);
+  $('#results').hidden = !found.length;
+  $('#nothing').hidden = found.length > 0;
+  if (!found.length) return;
+  for (const draw of [drawSkills, drawYears, drawEducation, drawCities, drawRanges, drawList]) draw(found);
+  document.querySelectorAll('.explore [data-marks]').forEach(prepareMarks);
+}
+
+function update() {
+  hideTip();
+  render();
+  history.replaceState(null, '', address());
+  // 捲到下面才改條件時，筆數會被固定的篩選列擋住：回到結果的開頭
+  const covered = Math.max(0, filters.getBoundingClientRect().bottom);
+  if ($('#count').getBoundingClientRect().top < covered - 1) {
+    $('#count').scrollIntoView({ behavior: 'instant' });
+  }
+}
+
+filters.addEventListener('input', update);
+filters.addEventListener('submit', (event) => event.preventDefault());
+filters.addEventListener('reset', () => {
+  chosen.clear();
+  setTimeout(update); // 這個事件發生時，欄位還沒清空
+});
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  const { skill, more } = button?.dataset ?? {};
+  if (skill) {
+    if (!chosen.delete(skill)) chosen.add(skill);
+    update();
+    $(`#skills [data-skill="${CSS.escape(skill)}"]`)?.focus(); // 重畫後把焦點還給同一個技能
+  }
+  if (more) {
+    expanded[more] = !expanded[more];
+    render();
+    // 收合後頁面變短，不跟著按鈕走就會停在後面的段落
+    if (!expanded[more]) button.scrollIntoView({ behavior: 'instant', block: 'center' });
+  }
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash.startsWith('#jobs?')) openFromAddress();
+});
+
+function openFromAddress() {
+  restore();
+  render();
+  $('#jobs').scrollIntoView();
+}
+
+// ---------- 提示框：滑鼠停留或鍵盤移到長條上都看得到 ----------
+
+function showTip(mark, x, y) {
+  tip.replaceChildren(el('strong', {}, mark.dataset.value), el('span', {}, mark.dataset.note));
+  tip.hidden = false;
+  const { width, height } = tip.getBoundingClientRect();
+  const left = Math.max(8, Math.min(x - width / 2, innerWidth - width - 8));
+  tip.style.left = `${left}px`;
+  tip.style.top = `${y - height - 12 > 8 ? y - height - 12 : y + 20}px`;
+}
+
+function showTipAbove(mark) {
+  const { left, width, top } = mark.getBoundingClientRect();
+  showTip(mark, left + width / 2, top);
+}
+
+function hideTip() {
+  tip.hidden = true;
+}
+
+/** 滑鼠移開或頁面捲動後：鍵盤選著的長條繼續顯示，其他的收起來。 */
+function settleTip() {
+  const mark = tip.hidden ? null : $('[data-value]:focus-visible');
+  if (mark) showTipAbove(mark);
+  else hideTip();
+}
+
+/** 每張圖只佔一個 Tab 停靠點，用方向鍵在長條之間移動。 */
+function prepareMarks(body) {
+  body.querySelectorAll('[data-value]').forEach((mark, i) => {
+    mark.tabIndex = i ? -1 : 0;
+    mark.setAttribute('role', 'img');
+    mark.setAttribute('aria-label', `${mark.dataset.value}，${mark.dataset.note}`);
+  });
+}
+
+function pointAt(event) {
+  const mark = event.target.closest?.('[data-value]');
+  if (mark) showTip(mark, event.clientX, event.clientY);
+  else settleTip();
+}
+
+document.addEventListener('pointerup', pointAt);
+document.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'touch') pointAt(event); // 手指滑過是在捲頁面，點一下才算
+});
+document.addEventListener('focusin', ({ target }) => {
+  if (target.matches('[data-value]:focus-visible')) showTipAbove(target);
+  else if (!target.matches('[data-value]')) hideTip();
+});
+window.addEventListener('scroll', settleTip, { passive: true });
+
+const MOVES = { ArrowDown: [1, 0], ArrowUp: [-1, 0], ArrowRight: [0, 1], ArrowLeft: [0, -1] };
+const marksIn = (row) => [...(row?.querySelectorAll('[data-value]:not([hidden])') ?? [])];
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') hideTip();
+  const mark = event.target;
+  const body = mark.closest('[data-marks]');
+  if (!body || !(event.key in MOVES) || !mark.matches('[data-value]')) return;
+  const [down, across] = MOVES[event.key];
+  const row = mark.closest('tr');
+  const column = marksIn(row).indexOf(mark) + across;
+  const marks = marksIn(body.rows[row.sectionRowIndex + down]);
+  const next = marks[down ? Math.min(column, marks.length - 1) : column];
+  if (!next) return;
+  event.preventDefault();
+  mark.tabIndex = -1;
+  next.tabIndex = 0;
+  next.focus();
+});
+
+// ---------- 開始 ----------
+
+for (const city of citiesByJobs) filters.elements.city.append(el('option', {}, city));
+drawScale();
+document.querySelectorAll('[data-marks]').forEach(prepareMarks);
+if (location.hash.startsWith('#jobs?')) openFromAddress();
+else render();
+
+</script>
+</body>
+</html>

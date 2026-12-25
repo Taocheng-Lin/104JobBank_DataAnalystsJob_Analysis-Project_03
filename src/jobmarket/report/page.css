@@ -1,0 +1,973 @@
+/* 色彩依用途命名。藍色只代表資料，灰色代表「未滿 4 萬」或「未註明」。 */
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --band: #f3f5f8;
+  --field: #ffffff;
+  --ink: #191919;
+  --soft: #5a5e66;
+  --line: #e2e5ea;
+  --axis: #b4b8c0;
+  --control: #82878f;
+  --bar: #257de0;
+  --whisker: #191919;
+  --hidden-pay: #84b9f3;
+  --on-hidden-pay: #191919;
+  --above: #1757ac;
+  --on-above: #ffffff;
+  --below: #ababab;
+  --on-below: #191919;
+  --link: #1757ac;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191919;
+    --band: #222326;
+    --field: #191919;
+    --ink: #efefef;
+    --soft: #a9adb4;
+    --line: #34363a;
+    --axis: #5a5d63;
+    --control: #7a7d84;
+    --bar: #338ced;
+    --whisker: #ffffff;
+    --hidden-pay: #2370cd;
+    --on-hidden-pay: #ffffff;
+    --above: #84b9f3;
+    --on-above: #191919;
+    --below: #6e7178;
+    --on-below: #ffffff;
+    --link: #84b9f3;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  text-size-adjust: 100%;
+  accent-color: var(--bar);
+  scrollbar-color: var(--axis) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.75 system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC",
+    "Microsoft JhengHei", sans-serif;
+  text-autospace: normal;
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--above);
+  color: var(--on-above);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bar);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* 標題只在 <wbr> 標出的詞句之間換行 */
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 650;
+}
+
+p {
+  margin: 0;
+  max-width: 42em;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+figure {
+  margin: 0;
+}
+
+/* ---------- 版面 ---------- */
+
+.wrap {
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.masthead {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem;
+}
+
+.masthead p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: var(--soft);
+}
+
+#answers ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+#answers li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  column-gap: 3rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+
+#answers a {
+  justify-self: start;
+  font-weight: 650;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  column-gap: 3rem;
+  padding-block: 5rem;
+}
+
+.part + .part {
+  padding-top: 1rem;
+}
+
+.side {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+
+.side p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.body > * + * {
+  margin-top: 1.75rem;
+}
+
+.body > p + figure,
+.body > figure + figure {
+  margin-top: 2.5rem;
+}
+
+.note,
+figcaption p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+.prose > h3 {
+  margin-top: 2.5rem;
+}
+
+.prose > h3:first-child {
+  margin-top: 0;
+}
+
+.prose > h3 + * {
+  margin-top: 0.5rem;
+}
+
+.prose ul {
+  margin-bottom: 0;
+  padding-left: 1.25em;
+  max-width: 42em;
+}
+
+/* ---------- 表格與長條 ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.25rem 1rem 0.25rem 0;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+thead th {
+  padding-block: 0.375rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+tbody tr:first-child > * {
+  padding-top: 0.625rem;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+figcaption {
+  margin-bottom: 0.625rem;
+}
+
+.chart {
+  font-size: 0.9375rem;
+}
+
+.chart th:first-child {
+  width: 7rem;
+}
+
+.chart.wide-label th:first-child {
+  width: 11.5rem;
+}
+
+.chart .num {
+  width: 4.75rem;
+}
+
+.track {
+  position: relative;
+  height: 1.5rem;
+  margin-right: 2.75rem;
+  border-left: 1px solid var(--axis);
+}
+
+.wide-label .track {
+  margin-right: 3.75rem;
+}
+
+.bar {
+  position: absolute;
+  inset: 0.1875rem auto 0.1875rem 0;
+  width: calc(var(--v) * 100%);
+  border-radius: 0 4px 4px 0;
+  background: var(--bar);
+}
+
+.quiet .bar {
+  background: var(--below);
+}
+
+.ci {
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: calc(var(--l) * 100%);
+  width: calc((var(--h) - var(--l)) * 100%);
+  height: 1px;
+  background: var(--whisker);
+}
+
+.track .value {
+  position: absolute;
+  left: calc(var(--h) * 100% + 0.5rem);
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+
+.track:hover .bar,
+.track:focus-visible .bar {
+  filter: brightness(1.12);
+}
+
+.stack-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stack-row .value {
+  min-width: 2.75rem;
+  font-weight: 650;
+}
+
+.stack {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  height: 1.75rem;
+}
+
+.level {
+  flex: var(--v) 1 0;
+  min-width: 0;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+}
+
+.level[hidden] {
+  display: none;
+}
+
+.level:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.level:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.level:hover,
+.level:focus-visible {
+  filter: brightness(1.08);
+}
+
+/* 太窄放不下數字就不印，提示框和下方文字仍讀得到 */
+@container (max-width: 1.7rem) {
+  .level > span {
+    display: none;
+  }
+}
+
+.hidden-pay {
+  background: var(--hidden-pay);
+  color: var(--on-hidden-pay);
+}
+
+.above {
+  background: var(--above);
+  color: var(--on-above);
+}
+
+.below {
+  background: var(--below);
+  color: var(--on-below);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.tip {
+  position: fixed;
+  z-index: 10;
+  max-width: 17rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  background: var(--page);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.16);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.tip strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* ---------- 可篩選的資料職缺 ---------- */
+
+.explore {
+  padding-block: 4rem 5rem;
+  background: var(--band);
+}
+
+.explore .wrap > p,
+.explore noscript p {
+  margin-top: 0.75rem;
+}
+
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--band);
+}
+
+.filters label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.filters .grow {
+  flex: 1 1 12rem;
+}
+
+.filters select,
+.filters input,
+.filters button {
+  height: 2.5rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.filters input {
+  width: 100%;
+  caret-color: var(--bar);
+}
+
+.filters ::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+button {
+  cursor: pointer;
+}
+
+.filters button:hover,
+.filters select:hover,
+.filters input:hover {
+  border-color: var(--ink);
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: none;
+  min-height: 2rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--above);
+  color: var(--on-above);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.chip::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  background: linear-gradient(45deg, #0000 45%, currentColor 45% 55%, #0000 55%),
+    linear-gradient(-45deg, #0000 45%, currentColor 45% 55%, #0000 55%);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 3rem 3.5rem;
+  margin-top: 2rem;
+}
+
+.results[hidden] {
+  display: none;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.stacked {
+  display: grid;
+  align-content: start;
+  gap: 2.25rem;
+}
+
+[data-skill] {
+  text-align: left;
+}
+
+#skills th:first-child {
+  width: 10rem;
+}
+
+#skills th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+#skills th button:hover {
+  text-decoration-thickness: 2px;
+}
+
+#skills th button[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.more {
+  margin-top: 0.75rem;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.more:hover {
+  border-color: var(--ink);
+}
+
+.empty {
+  color: var(--soft);
+}
+
+.ranges th[scope="row"],
+.list th[scope="row"] {
+  line-height: 1.5;
+}
+
+.company {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+.ranges tbody > tr > * {
+  padding-block: 0;
+}
+
+.ranges th[scope="row"] {
+  padding-block: 0.375rem;
+}
+
+.ranges .num {
+  width: 7.5rem;
+}
+
+.ranges td:nth-child(2) {
+  height: 1px;
+}
+
+.scale {
+  position: relative;
+}
+
+.scale span {
+  position: absolute;
+  bottom: 0.375rem;
+  left: calc(var(--x) * (100% - 1rem));
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.scale .limit {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.range {
+  position: relative;
+  height: 100%;
+  min-height: 2.75rem;
+  background: linear-gradient(to right, var(--line) 1px, #0000 1px) 0 0 / calc(var(--step) * 100%)
+    100%;
+}
+
+.range::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--limit) * 100%);
+  width: 1px;
+  background: var(--soft);
+}
+
+.span {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(var(--from) * 100%);
+  width: calc((var(--to) - var(--from)) * 100%);
+  height: 10px;
+  border-radius: 4px;
+  background: var(--bar);
+}
+
+/* 沒寫上限：往右淡出的箭頭，不暗示任何數字 */
+.span.open {
+  width: 2.5rem;
+  border-radius: 4px 0 0 4px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+
+.range:hover .span,
+.range:focus-visible .span {
+  filter: brightness(1.12);
+}
+
+.list {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.list tbody > tr > * {
+  padding-block: 0.625rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.list td:last-child {
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+/* 地點可能有好幾個縣市，可以換行；其他欄位和單一技能不拆開 */
+.list td:not(:nth-child(2), :last-child),
+.list td:last-child span {
+  white-space: nowrap;
+}
+
+.narrow-only {
+  display: none;
+}
+
+/* ---------- 2022 年的結論 ---------- */
+
+.verdicts > * > tr > * {
+  padding-block: 0.875rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.verdicts thead th {
+  padding-block: 0.375rem;
+}
+
+.verdicts tbody th {
+  font-weight: 650;
+}
+
+.verdict {
+  white-space: nowrap;
+}
+
+.verdict svg {
+  margin-right: 0.375rem;
+  padding: 2px;
+  border-radius: 50%;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.holds svg {
+  background: var(--good);
+}
+
+.partly svg {
+  background: var(--warning);
+  stroke: #0b0b0b;
+}
+
+.fails svg {
+  background: var(--critical);
+}
+
+.sources > * > tr > * {
+  padding-block: 0.625rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- 寬螢幕的欄寬 ---------- */
+
+@media (min-width: 62.001rem) {
+  /* 讓出固定篩選列的高度，捲到這些地方時才不會被它蓋住 */
+  #count,
+  .results :is(h3, a, button, [data-value]) {
+    scroll-margin-top: 4.75rem;
+  }
+}
+
+@media (min-width: 44.001rem) {
+  .ranges th[scope="row"],
+  .list th[scope="row"] {
+    width: 34%;
+  }
+
+  .list td:nth-child(2) {
+    min-width: 4.5rem;
+  }
+
+  .list td:last-child {
+    width: 30%;
+  }
+
+  .verdicts th:first-child {
+    width: 36%;
+  }
+
+  .verdict {
+    width: 7.5rem;
+  }
+
+  .sources th:first-child {
+    width: 11rem;
+  }
+}
+
+/* ---------- 窄螢幕 ---------- */
+
+@media (max-width: 62rem) {
+  .part,
+  #answers li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  #answers li {
+    row-gap: 0.125rem;
+  }
+
+  .part {
+    padding-block: 3.5rem;
+  }
+
+  .side {
+    position: static;
+  }
+
+  .results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filters select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 44rem) {
+  .extra {
+    display: none;
+  }
+
+  .narrow-only {
+    display: inline;
+  }
+
+  .chart th:first-child {
+    width: 5.625rem;
+  }
+
+  .chart .num {
+    width: 3.75rem;
+  }
+
+  #skills th:first-child {
+    width: 8.5rem;
+  }
+
+  th,
+  td {
+    padding-right: 0.625rem;
+  }
+
+  /* 最後一欄藏起來時，前一欄就是最右邊 */
+  :is(th, td):has(+ .extra:last-child) {
+    padding-right: 0;
+  }
+
+  .track {
+    margin-right: 2.5rem;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters .grow,
+  .filters button {
+    grid-column: 1 / -1;
+  }
+
+  /* 標籤太長的圖和清單改成上下排列；長條的欄位標題仍要看得到 */
+  .list thead,
+  .verdicts thead,
+  .sources thead {
+    display: none;
+  }
+
+  .wide-label tr,
+  .ranges tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .wide-label tbody tr,
+  .ranges tbody tr {
+    padding-block: 0.375rem;
+  }
+
+  .wide-label thead th:first-child,
+  .ranges thead th:first-child {
+    display: none;
+  }
+
+  .chart.wide-label tbody th,
+  .ranges th[scope="row"] {
+    grid-column: 1 / -1;
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  .wide-label .num {
+    width: 4.75rem;
+  }
+
+  .ranges .num {
+    width: 6.5rem;
+    align-self: center;
+  }
+
+  .range {
+    min-height: 1.75rem;
+  }
+
+  .list tbody tr,
+  .verdicts tbody tr,
+  .sources tbody tr {
+    display: block;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .list tbody tr > *,
+  .verdicts tbody tr > *,
+  .sources tbody tr > * {
+    display: block;
+    width: auto;
+    padding: 0.125rem 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  /* 地點、年資、學歷、起薪、日期排成一行，放不下就整項移到下一行 */
+  .list tbody td:not(:last-child) {
+    display: inline-block;
+  }
+
+  .list tbody td:not(:last-child, :nth-last-child(2))::after {
+    content: "・";
+    color: var(--soft);
+  }
+}
+
+@media print {
+  .filters,
+  .more,
+  .tip {
+    display: none;
+  }
+
+  * {
+    print-color-adjust: exact;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

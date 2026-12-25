@@ -1,0 +1,373 @@
+{% macro share_cell(s) %}
+<td class="plot share">
+  <div class="track" style="--v: {{ '%.4f' % s.share }}; --l: {{ '%.4f' % s.low }}; --h: {{ '%.4f' % s.high }}" data-value="{{ s.share|pct }}" data-note="{{ s.hits|num }}／{{ s.n|num }} 個職缺，95% 信賴區間 {{ s.low|pct }}–{{ s.high|pct }}">
+    <span class="bar"></span><span class="ci"></span><span class="value">{{ s.share|pct }}</span>
+  </div>
+</td>
+{% endmacro %}
+
+{% macro median_cell(m) %}
+<td class="num"><div data-value="{{ m.value|num }} 元" data-note="{{ m.n|num }} 個有寫薪水的職缺，{% if m.low is none %}樣本太少，算不出信賴區間{% else %}95% 信賴區間 {{ m.low|num }}–{{ m.high|num }} 元{% endif %}">{{ m.value|num }}</div></td>
+{% endmacro %}
+
+{% macro level_cell(r) %}
+<td class="plot">
+  <div class="stack-row">
+    <div class="stack">
+    {% for name, kind in levels %}
+      {% set part = r.levels[name] / r.n %}
+      <span class="level {{ kind }}" style="--v: {{ '%.4f' % part }}"{% if not part %} hidden{% endif %} data-value="{{ part|pct }}" data-note="{{ name }}：{{ r.levels[name]|num }} 個職缺"><span>{{ part|pct }}</span></span>
+    {% endfor %}
+    </div>
+    <span class="value">{{ r.share|pct }}</span>
+  </div>
+</td>
+{% endmacro %}
+
+{% macro level_legend() %}
+<ul class="legend">
+{% for name, kind in levels %}
+  <li><span class="key {{ kind }}"></span>{{ name }}</li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro group_figure(id, title, head, rows) %}
+<figure data-figure="{{ id }}">
+  <figcaption><h3>{{ title }}</h3></figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">{{ head }}</th><th scope="col">起薪至少 4 萬的比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">起薪中位數</th></tr></thead>
+    <tbody data-marks>
+    {% for r in rows %}
+      <tr><th scope="row">{{ r.label }}</th>{{ share_cell(r.reach_40k) }}<td class="num extra">{{ r.reach_40k.n|num }}</td>{{ median_cell(r.pay) }}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</figure>
+{% endmacro %}
+
+{% macro named(rows, name) %}{{ (rows|selectattr("name", "equalto", name)|first).n }}{% endmacro %}
+
+{% macro verdict(kind, label) %}
+<td class="verdict {{ kind }}">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+  {% if kind == "holds" %}
+    <path d="M3 8.5l3.2 3.2L13 4.8" />
+  {% elif kind == "partly" %}
+    <path d="M3 8h10" />
+  {% else %}
+    <path d="M4 4l8 8M12 4l-8 8" />
+  {% endif %}
+  </svg>
+  {{ label }}
+</td>
+{% endmacro %}
+
+{% set data_jobs, same_board, market = reach_40k %}
+{% set years = market_years %}
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="{{ counts.jobs }} 個公開資料職缺的起薪、技能與門檻，並重新檢驗 2022 年版的結論。">
+<title>台灣資料職缺分析 {{ day }}</title>
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+{% filter keep_units %}
+<header class="wrap masthead">
+  <h1>台灣資料職缺分析</h1>
+  <p>資料分析、資料工程、資料科學的工作，現在開多少薪水、要會什麼、門檻多高？這裡整理 {{ date.year }} 年 {{ date.month }} 月 {{ date.day }} 日的 {{ counts.jobs }} 個公開職缺，並重新檢驗 2022 年版的結論。</p>
+</header>
+
+<main>
+<nav id="answers" class="wrap" aria-label="重點與目錄">
+  <ul>
+    <li>
+      <a href="#pay">起薪</a>
+      <p>資料職缺有 <strong>{{ data_jobs.share|pct }}</strong> 起薪至少 4 萬元。同一個求職平台的全部職缺是 {{ same_board.share|pct }}，台灣就業通的全部職缺是 {{ market.share|pct }}。</p>
+    </li>
+    <li>
+      <a href="#jobs">技能</a>
+      <p>最常被要求的是{% for s in skills[:3] %}{{ "、" if not loop.first }}<strong>{{ s.name }}</strong>（{{ (s.jobs / counts.jobs)|pct }}{{ " 的職缺" if loop.first }}）{% endfor %}。</p>
+    </li>
+    {% if requirements.up_to_2_years and requirements.masters %}
+    <li>
+      <a href="#jobs">門檻</a>
+      <p>有寫年資的職缺裡，<strong>{{ requirements.up_to_2_years.share|pct }}</strong> 只要求 2 年以下經驗；有寫學歷的職缺裡，{{ requirements.masters.share|pct }} 要求碩士。</p>
+    </li>
+    {% endif %}
+    <li>
+      <a href="#market">差距</a>
+      <p>放大到所有職業，要求 5 年以上經驗的職缺有 <strong>{{ years[-1].reach_40k.share|pct }}</strong> 起薪至少 4 萬，不拘經驗的只有 {{ years[0].reach_40k.share|pct }}。{% if market_cities %}縣市之間也有差距：{{ market_cities[0].label }} {{ market_cities[0].reach_40k.share|pct }}，{{ market_cities[-1].label }} {{ market_cities[-1].reach_40k.share|pct }}。{% endif %}</p>
+    </li>
+    <li>
+      <a href="#recheck">2022 年</a>
+      <p>當年說「大學與碩士薪資無顯著差異」「過半數落在 33k~47k」，重算後<strong>都不成立</strong>。其他結論成立或部分成立。</p>
+    </li>
+    <li>
+      <a href="#method">資料</a>
+      <p>來自 Yourator 與勞動部開放資料。104 不允許自動化程式讀取，所以沒有 104 的新資料。</p>
+    </li>
+  </ul>
+</nav>
+
+<section id="pay" class="wrap part">
+  <div class="side">
+    <h2>起薪有沒有<wbr> 4 萬？</h2>
+    <p>Yourator 與台灣就業通，{{ day }}</p>
+  </div>
+  <div class="body">
+    <p>為什麼看 4 萬，而不是平均薪資？因為資料職缺有 {{ (data_jobs.levels[levels[0][0]] / data_jobs.n)|pct }} 寫「面議」。依<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0090001&amp;flno=5">《就業服務法》第&nbsp;5 條</a>，經常性薪資未達 4 萬元的職缺必須公開薪資範圍，所以寫「面議」等於雇主表示至少有 4 萬。只拿有寫薪水的職缺算平均，會漏掉這一大塊。</p>
+    <figure data-figure="reach">
+      <figcaption>
+        <h3>起薪至少 4 萬元的職缺比例</h3>
+        <p>以每個職缺的起薪下限分類。</p>
+        {{ level_legend() }}
+      </figcaption>
+      <table class="chart wide-label">
+        <thead><tr><th scope="col">職缺</th><th scope="col">粗體數字是兩塊藍色的合計</th><th scope="col" class="num">職缺數</th></tr></thead>
+        <tbody data-marks>
+        {% for r in reach_40k %}
+          <tr><th scope="row">{{ r.name }}</th>{{ level_cell(r) }}<td class="num">{{ r.n|num }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </figure>
+    <p class="note">時薪、日薪、部分工時和海外職缺無法換算成同一種月薪，不列入比較。Yourator 以新創和科技公司為主，台灣就業通以製造、維修、餐飲這類職缺居多，所以差距有一部分來自平台，不全是職業造成的。資料職缺只有 {{ data_jobs.n }} 個，{{ data_jobs.share|pct }} 這個比例的信賴區間是 {{ data_jobs.low|pct }}–{{ data_jobs.high|pct }}。</p>
+  </div>
+</section>
+
+<section id="jobs" class="explore">
+  <div class="wrap">
+    <h2>要會什麼、<wbr>門檻多高？</h2>
+    <p>這一區的圖表和清單都跟著篩選條件變，條件也會寫進網址，方便分享。{{ counts.jobs }} 個職缺來自 {{ counts.companies }} 家公司，其中{{ counts.top_company.name }}就有 {{ counts.top_company.jobs }} 個；看「公司數」比較能分辨一項技能是業界普遍要求，還是少數雇主的習慣。</p>
+    <noscript><p>這一區需要 JavaScript 才能顯示。</p></noscript>
+
+    <form id="filters" class="filters" autocomplete="off">
+      <label>職類
+        <select name="family"><option value="">全部職類</option>{% for f in families %}<option>{{ f }}</option>{% endfor %}</select>
+      </label>
+      <label>地點
+        <select name="city"><option value="">全部縣市</option></select>
+      </label>
+      <label>我的年資
+        <select name="years"><option value="">不限</option><option value="0">沒有經驗</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="5">5 年</option></select>
+      </label>
+      <label>我的學歷
+        <select name="education"><option value="">不限</option><option>高中職以下</option><option>專科</option><option>大學</option><option>碩士</option></select>
+      </label>
+      <label class="grow">職稱或公司
+        <input type="search" name="q" placeholder="例如：分析師、國泰">
+      </label>
+      <button type="reset">清除篩選</button>
+    </form>
+    <p id="count" class="count" role="status"></p>
+
+    <div id="results" class="results">
+      <figure id="skills" data-figure="skills">
+        <figcaption><h3>職缺內文提到的技能</h3><p>點技能可以只看提到它的職缺，再點一次取消。可以複選。</p></figcaption>
+        <table class="chart"><thead><tr><th scope="col">技能</th><th scope="col">提到的職缺比例</th><th scope="col" class="num extra">職缺數</th><th scope="col" class="num">公司數</th></tr></thead><tbody></tbody></table>
+        <button type="button" class="more" data-more="skills"></button>
+      </figure>
+      <div class="stacked">
+        <figure data-figure="job-years">
+          <figcaption><h3>最低年資要求</h3></figcaption>
+          <table class="chart"><thead><tr><th scope="col">年資</th><th scope="col">職缺比例</th><th scope="col" class="num">職缺數</th></tr></thead><tbody data-marks></tbody></table>
+        </figure>
+        <figure data-figure="job-education">
+          <figcaption><h3>最低學歷要求</h3></figcaption>
+          <table class="chart"><thead><tr><th scope="col">學歷</th><th scope="col">職缺比例</th><th scope="col" class="num">職缺數</th></tr></thead><tbody data-marks></tbody></table>
+        </figure>
+        <figure data-figure="job-cities">
+          <figcaption><h3>工作地點</h3></figcaption>
+          <table class="chart"><thead><tr><th scope="col">縣市</th><th scope="col">職缺比例</th><th scope="col" class="num">職缺數</th></tr></thead><tbody data-marks></tbody></table>
+        </figure>
+      </div>
+      <figure class="full" data-figure="ranges">
+        <figcaption><h3>有寫薪水的職缺開多少</h3><p>每月起薪範圍，年薪除以 12。箭頭代表沒有寫上限。</p></figcaption>
+        <table class="ranges"><thead><tr><th scope="col">職缺</th><th scope="col" class="scale"></th><th scope="col" class="num">每月</th></tr></thead><tbody data-marks></tbody></table>
+        <p class="empty" hidden>這些職缺都寫面議，沒有薪資範圍可以畫。</p>
+      </figure>
+      <section class="full" data-figure="list" aria-labelledby="list-title">
+        <h3 id="list-title">職缺清單</h3>
+        <p class="note">寫「面議」的職缺，依法起薪至少 4 萬。點職稱會開啟原本的徵才頁。</p>
+        <table class="list"><thead><tr><th scope="col">職缺</th><th scope="col">地點</th><th scope="col">年資</th><th scope="col">學歷</th><th scope="col">起薪</th><th scope="col">刊登</th><th scope="col">技能</th></tr></thead><tbody></tbody></table>
+        <button type="button" class="more" data-more="list"></button>
+      </section>
+    </div>
+    <p id="nothing" class="empty" hidden>沒有符合的職缺。試著放寬年資或學歷，或清除篩選。</p>
+  </div>
+</section>
+
+<section id="market" class="wrap part">
+  <div class="side">
+    <h2>年資、學歷、<wbr>縣市差多少？</h2>
+    <p>台灣就業通，{{ day }}，所有職業</p>
+  </div>
+  <div class="body">
+    <p>資料職缺只有 {{ data_jobs.n - data_jobs.levels[levels[0][0]] }} 個寫了薪水，不夠拿來比較年資或學歷。這裡改看台灣就業通裡 {{ market.n|num }} 個可以比較的職缺。它涵蓋所有職業，看到的是整體就業市場的趨勢，不是資料職的行情。</p>
+    {{ group_figure("years", "依要求的最低年資", "最低年資", market_years) }}
+    {{ group_figure("education", "依要求的最低學歷", "最低學歷", market_education) }}
+    {% if market_cities %}
+    {{ group_figure("cities", "依工作地點", "縣市", market_cities) }}
+    {% endif %}
+    <p class="note">比例把面議算成至少 4 萬；起薪中位數只計有寫薪水的職缺，單位是元。細線是 95% 信賴區間。職缺不到 30 個的縣市沒有列出。各縣市的產業和職務不同，這裡沒有排除這些差異。</p>
+  </div>
+</section>
+
+{% if wages %}
+<section id="wages" class="wrap part">
+  <div class="side">
+    <h2>在職的人<wbr>領多少？</h2>
+    <p>勞動部職類別薪資調查，{{ wages[0].year }} 年</p>
+  </div>
+  <div class="body">
+    <p>職缺寫的是雇主願意開的起薪，這份調查則是在職員工實際領到的平均。調查沒有「資料分析師」這個職業，最接近的是「資訊及通訊專業人員」，裡面也包含系統分析、程式設計、資料庫和網路專業人員。</p>
+    <figure data-figure="wages">
+      <figcaption>
+        <h3>資訊及通訊專業人員 {{ wages[0].annual_year }} 年平均年薪</h3>
+        <p>年薪含獎金，依扣繳憑單計算，對象是整年都在職的全時員工。經常性月薪是 {{ wages[0].year }} 年 7 月的本薪，加上按月發的津貼和獎金。</p>
+      </figcaption>
+      <table class="chart wide-label">
+        <thead><tr><th scope="col">行業</th><th scope="col">平均年薪（萬元）</th><th scope="col" class="num">經常性月薪</th><th scope="col" class="num extra">7 月人數</th></tr></thead>
+        <tbody data-marks>
+        {% set top = wages|map(attribute="annual")|max %}
+        {% for w in wages %}
+          <tr>
+            <th scope="row">{{ w.industry }}</th>
+            <td class="plot"><div class="track" style="--v: {{ '%.4f' % (w.annual / top) }}; --h: {{ '%.4f' % (w.annual / top) }}" data-value="{{ w.annual|num }} 元" data-note="{{ w.industry }}，{{ w.annual_year }} 年平均年薪"><span class="bar"></span><span class="value">{{ w.annual|wan }}</span></div></td>
+            <td class="num">{{ w.monthly|num }}</td>
+            <td class="num extra">{{ w.headcount|num }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+{% endif %}
+
+<section id="recheck" class="wrap part">
+  <div class="side">
+    <h2>2022 年的結論<wbr>還成立嗎？</h2>
+    <p>104 人力銀行，2022 年 5 月與 6 月</p>
+  </div>
+  <div class="body">
+    <p>重算後發現兩個問題。第一，當年依職務類別搜尋，整理後的 {{ legacy.june_total }} 筆裡只有 {{ legacy.june_data }} 筆（{{ (legacy.june_data / legacy.june_total)|pct }}）的職稱是資料工作，其餘是企劃、行銷、市調研究員、一般工程師等其他工作。第二，當年用的 6 月資料只收有寫薪水的職缺，等於先排除了大部分起薪 4 萬以上的工作；所以薪水的部分主要改用 5 月的資料重算，那一份連面議也有。</p>
+    <table class="verdicts" data-figure="verdicts">
+      <thead><tr><th scope="col">2022 年的結論</th><th scope="col">只看資料工作重算</th><th scope="col">判定</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">職缺集中在台北、新北、台中，職務需求的缺口主要以0~3年工作經驗為主</th>
+          <td>台北市 {{ named(legacy.cities, "台北市") }} 筆、台中市 {{ named(legacy.cities, "台中市") }} 筆、新北市 {{ named(legacy.cities, "新北市") }} 筆，仍是前三名。{{ legacy.up_to_3_years.share|pct }} 的職缺只要求 3 年以下經驗。</td>
+          {{ verdict("holds", "成立") }}
+        </tr>
+        <tr>
+          <th scope="row">職務產業類別以電腦軟體服務業、網際網路相關業、工商顧問服務業居多</th>
+          <td>電腦軟體服務業（{{ named(legacy.industries_data, "電腦軟體服務業") }} 筆）和網際網路相關業（{{ named(legacy.industries_data, "網際網路相關業") }} 筆）最多，和當年說的一樣。工商顧問服務業從 {{ named(legacy.industries_all, "工商顧問服務業") }} 筆剩 {{ named(legacy.industries_data, "工商顧問服務業") }} 筆，因為其他多是研究員和訪問員；第三名換成電腦系統整合服務業（{{ named(legacy.industries_data, "電腦系統整合服務業") }} 筆）。</td>
+          {{ verdict("partly", "部分成立") }}
+        </tr>
+        <tr>
+          {% set bachelor, master = legacy.may_education.groups %}
+          <th scope="row">大學與碩士學歷在薪資上並無顯著差異</th>
+          <td>要求碩士的職缺有 {{ master.reach_40k.share|pct }} 起薪至少 4 萬，要求大學的是 {{ bachelor.reach_40k.share|pct }}。只拿年資相近的職缺互相比較，如果學歷沒有影響，看到這麼大差距的機率{% if legacy.may_education.p_same_years < 0.001 %}不到千分之一{% else %}是 {{ '%.1f' % (legacy.may_education.p_same_years * 100) }}%{% endif %}。{% set bachelor, master = legacy.june_education.groups %}當年用的 6 月資料也是碩士較高（{{ master.reach_40k.share|pct }} 對 {{ bachelor.reach_40k.share|pct }}）。</td>
+          {{ verdict("fails", "不成立") }}
+        </tr>
+        <tr>
+          {% set old_years = legacy.may_experience %}
+          <th scope="row">從工作經驗能觀察到薪資隨時間有明顯提升</th>
+          <td>起薪至少 4 萬的比例隨要求年資一路上升：不拘 {{ old_years[0].reach_40k.share|pct }}、2 年 {{ old_years[2].reach_40k.share|pct }}、5 年以上 {{ old_years[-1].reach_40k.share|pct }}。</td>
+          {{ verdict("holds", "成立") }}
+        </tr>
+        <tr>
+          {% set old_pay = legacy.may_reach_40k %}
+          <th scope="row">過半數(54%)的職缺薪資範圍落在33k~47k區間，因此在面談薪資時，可以此為參考</th>
+          <td>{{ legacy.old_band_share|pct }} 算得出來，但只算了有寫薪水的職缺。資料職缺有 {{ (old_pay.levels[levels[0][0]] / old_pay.n)|pct }} 寫面議，把它們算進來，落在這個區間的比例可能是 {{ legacy.band_bounds[0]|pct }} 到 {{ legacy.band_bounds[1]|pct }} 之間的任何數字。{{ old_pay.share|pct }} 的職缺起薪至少 4 萬，拿 33k 當談薪的起點會開太低。</td>
+          {{ verdict("fails", "不成立") }}
+        </tr>
+        <tr>
+          {% set senior, senior_may = legacy.june_experience[-1].pay, legacy.may_experience[-1].pay %}
+          <th scope="row">在工作5年以上，有充足經驗後，能預期薪資有顯著成長幅度</th>
+          <td>方向沒錯，要求 5 年以上的職缺全部起薪至少 4 萬。幅度就說不準了：6 月有寫薪水的只有 {{ senior.n }} 筆，起薪中位數 {{ senior.value|num }} 元，95% 信賴區間從 {{ senior.low|num }} 到 {{ senior.high|num }} 元；5 月也只有 {{ senior_may.n }} 筆，中位數 {{ senior_may.value|num }} 元。</td>
+          {{ verdict("partly", "部分成立") }}
+        </tr>
+      </tbody>
+    </table>
+
+    <figure data-figure="old-levels">
+      <figcaption>
+        <h3>2022 年 5 月的資料職缺怎麼寫薪水</h3>
+        <p>以每個職缺的起薪下限分類。</p>
+        {{ level_legend() }}
+      </figcaption>
+      <table class="chart wide-label">
+        <thead><tr><th scope="col">職缺</th><th scope="col">粗體數字是兩塊藍色的合計</th><th scope="col" class="num">職缺數</th></tr></thead>
+        <tbody data-marks><tr><th scope="row">104 資料職缺</th>{{ level_cell(old_pay) }}<td class="num">{{ old_pay.n }}</td></tr></tbody>
+      </table>
+    </figure>
+    {{ group_figure("old-years", "2022 年 5 月的資料職缺，依最低年資", "最低年資", legacy.may_experience) }}
+    {{ group_figure("old-education", "2022 年 5 月的資料職缺，依最低學歷", "最低學歷", legacy.may_education.groups) }}
+    <p class="note">起薪中位數只計有寫薪水的職缺，會比實際低。2022 年的資料來自 104，2026 年的來自其他平台，兩邊的職缺組成不同，不能直接相減當成四年來的變化。</p>
+  </div>
+</section>
+
+<section id="method" class="wrap part">
+  <div class="side">
+    <h2>資料怎麼來、<wbr>怎麼算？</h2>
+  </div>
+  <div class="body prose">
+    <h3>來源</h3>
+    <table class="sources">
+      <thead><tr><th scope="col">來源</th><th scope="col">用在哪裡</th><th scope="col" class="num">數量</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.yourator.co/jobs">Yourator</a></th><td>資料職缺、同平台的全部職缺。只取職稱、公司、地點、條件、薪資這些事實，不保存徵才文案。</td><td class="num">{{ counts.yourator|num }} 筆</td></tr>
+        <tr><th scope="row"><a href="https://data.gov.tw/dataset/44062">台灣就業通職缺</a></th><td>全體就業市場，以及少量資料職缺。勞動部勞動力發展署提供。</td><td class="num">{{ counts.taiwanjobs|num }} 筆</td></tr>
+        {% if wages %}
+        <tr><th scope="row"><a href="https://data.gov.tw/dataset/41692">職類別薪資調查</a></th><td>在職員工的薪資。勞動部提供。</td><td class="num">{{ wages|length }} 個行業</td></tr>
+        {% endif %}
+        <tr><th scope="row">104 人力銀行</th><td>2022 年抓下來的舊檔，用來重新檢驗當年的結論。</td><td class="num">3,638 筆</td></tr>
+      </tbody>
+    </table>
+    <p>兩份勞動部資料依<a href="https://data.gov.tw/license">政府資料開放授權條款第&nbsp;1 版</a>使用。</p>
+
+    <h3>為什麼沒有 104 的新資料</h3>
+    <p>2026 年 12 月實測，104 對自動化程式回應 403，頁面寫著「104 不支援以自動化工具使用網站」。這個專案不繞過這個限制，改用其他可以公開取用的來源。</p>
+
+    <h3>怎麼判斷是不是資料職</h3>
+    <p>先看職稱，例如資料分析師、BI 工程師、資料工程師、機器學習工程師。職稱模糊的，例如「數據營運專員」，要內文同時提到資料分析和兩種以上的分析工具才算。同公司、同職稱、同薪資，只差縣市的刊登算同一個，所以 {{ counts.postings }} 筆刊登算成 {{ counts.jobs }} 個職缺。</p>
+
+    <h3>薪資怎麼算</h3>
+    <p>一律看起薪下限。上限有時寫成「37,500～475,000」這種連業績獎金都算進去的數字，取平均不代表任何人領到的薪水。年薪除以 12；時薪不換算；換算後低於最低工資的，視為填錯單位，不列入。</p>
+
+    <h3>判斷得準不準</h3>
+    <p>核對由 AI 助理逐筆閱讀完成，沒有第二人複查。2022 年抽 300 筆職稱：判為資料職的 150 筆約 98% 正確，判為不是的 150 筆漏掉 1 筆。2026 年讀了內文：39 個模糊職稱有 38 個判斷正確；79 個資料職缺的年資和學歷各有 78 個解析正確。規則就是對照這些職缺調整的，遇到新的寫法，準確度會低一些。</p>
+
+    <h3>統計方法</h3>
+    <p>比例用 Wilson 信賴區間，中位數用次序統計量信賴區間，學歷差異用依年資分層的排列檢定。這三種方法都不假設薪資呈常態分布。</p>
+
+    <h3>解讀時要注意</h3>
+    <ul>
+      <li>把面議算成至少 4 萬，前提是雇主守法。如果有人違規，實際比例會低一些。</li>
+      <li>資料職缺只有 {{ counts.jobs }} 個，又集中在少數雇主，篩選後數字會更不穩定。</li>
+      <li>這是 {{ date.month }} 月 {{ date.day }} 日一天的狀況，沒有季節或趨勢資訊。</li>
+      <li>技能是比對內文關鍵字得到的。內文沒寫的技能，不代表工作用不到。</li>
+      <li>Yourator 的年資和學歷是從內文解析的，「1～2 年經驗或大學畢」這種二擇一的寫法會判斷錯。</li>
+    </ul>
+    <p>程式、測試和整理後的資料都在 <a href="https://github.com/Taocheng-Lin/104JobBank_DataAnalystsJob_Analysis-Project_03">GitHub</a>。</p>
+  </div>
+</section>
+</main>
+{% endfilter %}
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script type="application/json" id="data">{{ data|json }}</script>
+<script>
+{{ js }}
+</script>
+</body>
+</html>
